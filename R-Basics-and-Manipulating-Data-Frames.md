@@ -1,6 +1,6 @@
 # Our Task
 
-We will start out by reformatting counts from an RNA-seq experiment where the counts for each sample are stored in separate files into a single table, with genes as the rows and samples as a columns. Some code to do this is shown below. There are many ways to accomplish the same task in R, so the code shown below isn't the only(or necessarily the most efficient) way to create a count table from the given set of input files, but it will get us started and introduce us to some key R concepts.
+Below is some code for reformatting counts(the number of reads or read pairs mapping to each gene) from an RNA-seq experiment into a single table with genes as rows and samples as columns, starting from separate files containing data for each sample. There are many ways to accomplish the same task in R, so the code shown below isn't the only(or necessarily the most efficient) way to create a count table from the given set of input files, but it will get us started and introduce us to some key R concepts.
 
 ```
 #get list of count files
@@ -30,6 +30,9 @@ ctrl_count_table = data.frame("donor_1_ctrl" = donor_1_ctrl_count_data$unstrande
                               "donor_3_ctrl" = donor_3_ctrl_count_data$unstranded)
 rownames(ctrl_count_table) <- donor_1_ctrl_count_data$gene_id
 ```
+## Code Breakdown Part 1: Reading the Files
+In the first section of the code shown above for generating a count table, we read in some files containing counts
+
 # Summary of What We Learned
 
 ### Reading Files
