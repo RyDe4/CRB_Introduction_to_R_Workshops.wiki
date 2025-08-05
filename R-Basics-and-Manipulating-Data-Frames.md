@@ -52,7 +52,7 @@ Using the help page for the read.table function that you accessed using `?read.t
 
 ## Code Breakdown Part 2: Inspecting the Data and Checking Assumptions
 
-
+If we want to view the data that we just read in, we can simply type the name of the data frame where we stored the data from the files into the terminal and press enter. We can also click on the name of the data frame or other object/variable we want to view in the Environment pane to open it in a scroll-able view.
 
 # Summary of What We Learned
 
