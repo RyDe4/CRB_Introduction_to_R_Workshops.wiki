@@ -50,7 +50,7 @@ Using the help page for the read.table function that you accessed using `?read.t
 3. What kind of object is returned by the `read.table` function (the value)?
 4. How do we set the column names for the data frame that will be created from the file we are reading in?
 
-## Code Breakdown Part 2: 
+## Code Breakdown Part 2: Inspecting the Data and Checking Assumptions
 
 
 
