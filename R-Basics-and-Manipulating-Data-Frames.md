@@ -6,6 +6,8 @@ We will start out by reformatting counts from an RNA-seq experiment where the co
 #get list of count files
 count_file_names = list.files("")
 ```
+# Summary of What We Learned
 
+### Reading Files
 
-
+We can use the `list.files()` function to list files matching
