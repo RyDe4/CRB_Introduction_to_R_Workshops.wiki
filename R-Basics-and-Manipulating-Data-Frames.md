@@ -4,7 +4,9 @@ We will start out by reformatting counts from an RNA-seq experiment where the co
 
 ```
 #get list of count files
-count_file_names = list.files("")
+count_file_names = list.files(path = "star_count_files_folder",
+                              pattern = "*ReadsPerGene.out.tab",
+                              full.names = TRUE)
 ```
 # Summary of What We Learned
 
