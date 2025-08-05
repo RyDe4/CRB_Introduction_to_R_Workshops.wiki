@@ -30,7 +30,7 @@ ctrl_count_table = data.frame("donor_1_ctrl" = donor_1_ctrl_count_data$unstrande
 rownames(ctrl_count_table) <- donor_1_ctrl_count_data$gene_id
 ```
 ## Code Breakdown Part 1: Reading the Files
-In the first section of the code shown above for generating a count table, we read in some files containing counts
+In the first section of the code shown above for generating a count table, we read in some files containing counts for different samples. You can inspect the files that we are reading by going to the "Files" pane of RStudio, navigating to one of the files, and clicking on it.
 
 # Summary of What We Learned
 
