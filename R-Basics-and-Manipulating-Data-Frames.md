@@ -1,4 +1,4 @@
-# Our Task
+# Reading Count Files and Making a Count Matrix: Version 1
 
 Below is some code for reformatting counts(the number of reads or read pairs mapping to each gene) from an RNA-seq experiment into a single table with genes as rows and samples as columns, starting from separate files containing data for each sample. There are many ways to accomplish the same task in R, so the code shown below isn't the only(or necessarily the most efficient) way to create a count table from the given set of input files, but it will get us started and introduce us to some key R concepts.
 
@@ -18,6 +18,11 @@ donor_3_ctrl_count_data = read.table("star_count_files_folder/D3_PMBC_CTRL_trimm
                                      skip = 4,
                                      sep = "\t",
                                      col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+
+#check the dimensions of the data frames we have just created
+dim(donor_1_ctrl_count_data)
+dim(donor_2_ctrl_count_data)
+dim(donor_3_ctrl_count_data)
 
 #check that the gene ids appear in the same order in each file
 stopifnot(all(donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id))
@@ -39,7 +44,15 @@ The nature of the files we are reading will inform our approach when reading the
 
 ### Questions
 
-Using the help page for the read.table function that you accessed using `?read.table`, what
+Using the help page for the read.table function that you accessed using `?read.table`, consider the following questions:  
+1. What does the `sep` argument do?
+2. What argument tells `read.table` to skip a fixed number of lines before reading data from the file?
+3. What kind of object is returned by the `read.table` function (the value)?
+4. How do we set the column names for the data frame that will be created from the file we are reading in?
+
+## Code Breakdown Part 2: 
+
+
 
 # Summary of What We Learned
 
