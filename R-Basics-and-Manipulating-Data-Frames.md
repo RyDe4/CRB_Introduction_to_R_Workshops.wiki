@@ -32,7 +32,9 @@ rownames(ctrl_count_table) = donor_1_ctrl_count_data$gene_id
 ## Code Breakdown Part 1: Reading the Files
 In the first section of the code shown above for generating a count table, we read in some files containing counts for different samples. You can inspect the files that we are reading by going to the "Files" pane of RStudio, navigating to one of the files, and clicking on it.  
   
-Looking at the files, we can see that there are 4 columns, separated by white-space. Most of the values in the first column are a series of letters and numbers starting with "ENSG". The values in the other column are numeric. The first column contains gene IDs, and the other columns contain counts for that gene with different settings of the strandedness parameter of htseq-count (the algorithm used to generate the counts). The only exception to this is the first 4 rows, which contain information about reads which didn't get counted towards genes for various reasons.
+Looking at the files, we can see that there are 4 columns, separated by white-space. Most of the values in the first column are a series of letters and numbers starting with "ENSG". The values in the other column are numeric. The first column contains gene IDs, and the other columns contain counts for that gene with different settings of the strandedness parameter of htseq-count (the algorithm used to generate the counts). The only exception to this is the first 4 rows, which contain information about reads which didn't get counted towards genes for various reasons. We don't want to include these 4 rows when we read the data into R.  
+  
+The nature of the files we are reading
 
 # Summary of What We Learned
 
