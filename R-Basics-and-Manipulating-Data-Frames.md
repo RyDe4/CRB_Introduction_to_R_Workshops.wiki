@@ -3,7 +3,6 @@
 Below is some code for reformatting counts(the number of reads or read pairs mapping to each gene) from an RNA-seq experiment into a single table with genes as rows and samples as columns, starting from separate files containing data for each sample. There are many ways to accomplish the same task in R, so the code shown below isn't the only(or necessarily the most efficient) way to create a count table from the given set of input files, but it will get us started and introduce us to some key R concepts.
 
 ```
-#get list of count files
 #read in the counts for the donor 1 control sample
 donor_1_ctrl_count_data = read.table("star_count_files_folder/D1_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
                                      sep = "\t",
