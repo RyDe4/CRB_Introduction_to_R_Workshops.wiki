@@ -34,7 +34,7 @@ In the first section of the code shown above for generating a count table, we re
   
 Looking at the files, we can see that there are 4 columns, separated by white-space. Most of the values in the first column are a series of letters and numbers starting with "ENSG". The values in the other column are numeric. The first column contains gene IDs, and the other columns contain counts for that gene with different settings of the strandedness parameter of htseq-count (the algorithm used to generate the counts). The only exception to this is the first 4 rows, which contain information about reads which didn't get counted towards genes for various reasons. We don't want to include these 4 rows when we read the data into R.  
   
-The nature of the files we are reading
+The nature of the files we are reading will inform our approach when reading them into R. We will read these count files using the `read.table` function, which can be used to read files with a fixed number of columns separated by a fixed character. To learn more about the read.table function, we can type `?read.table` into the R console.
 
 # Summary of What We Learned
 
