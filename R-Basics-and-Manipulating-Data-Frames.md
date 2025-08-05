@@ -1,0 +1,8 @@
+## Our Task
+
+We will start out by reformatting counts from an RNA-seq experiment where the counts for each sample are stored in separate files into a single table, with genes as the rows and samples as a columns. Code to do this is shown below:
+
+```
+#get list of count files
+count_file_names = list.files("")
+```
