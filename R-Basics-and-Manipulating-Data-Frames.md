@@ -54,8 +54,14 @@ Using the help page for the read.table function that you accessed using `?read.t
 
 If we want to view the data that we just read in, we can simply type the name of the data frame where we stored the data from the files into the terminal and press enter. We can also click on the name of the data frame or other object/variable we want to view in the Environment pane to open it in a scroll-able view.
 
-If we want to know the dimensions of a data frame, we can use the `dim` function. This function will output the number of rows in the data frame, followed by the number of columns.
-
+If we want to know the dimensions of a data frame, we can use the `dim` function. This function will output the number of rows in the data frame, followed by the number of columns.  
+  
+When we eventually combine the counts data for all of the control samples, we want to be able to concatenate the desired counts columns. This will only work if the counts for each row correspond to the same gene across all the samples/files. We check if this is the case with the code below.
+```
+stopifnot(all(donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id))
+stopifnot(all(donor_2_ctrl_count_data$gene_id == donor_3_ctrl_count_data$gene_id))
+```
+The inner part of the first line, `donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id` selects the column from the `donor_1_ctrl_count_data` data frame with the name `gene_id`, and compares each element to the value of the same column in the `donor_2_ctrl_count_data` data frame.
 
 
 # Summary of What We Learned
