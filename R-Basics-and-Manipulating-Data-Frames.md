@@ -61,7 +61,7 @@ When we eventually combine the counts data for all of the control samples, we wa
 stopifnot(all(donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id))
 stopifnot(all(donor_2_ctrl_count_data$gene_id == donor_3_ctrl_count_data$gene_id))
 ```
-The inner part of the first line, `donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id` selects the column from the `donor_1_ctrl_count_data` data frame with the name `gene_id`, and compares each element to the value of the same column in the `donor_2_ctrl_count_data` data frame. The value of this expression is a vector of boolean (TRUE/FALSE) values of the same length as the gene_id columns which indicate if each element of the gene_id columns are equal to each other. The `all()` function takes a vector of 
+The inner part of the first line, `donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id` selects the column from the `donor_1_ctrl_count_data` data frame with the name `gene_id`, and compares each element to the value of the same column in the `donor_2_ctrl_count_data` data frame. The value of this expression is a vector of boolean (TRUE/FALSE) values of the same length as the gene_id columns which indicate if each element of the gene_id columns are equal to each other. The `all()` function takes a vector of TRUE/FALSE values and has a value of TRUE only if all elements of the vector are TRUE.
 
 
 # Summary of What We Learned
