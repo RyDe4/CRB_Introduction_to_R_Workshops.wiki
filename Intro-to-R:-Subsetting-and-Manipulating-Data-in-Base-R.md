@@ -13,3 +13,18 @@ Indometh[, 2]
 #display the value in the 3rd column and the second row
 Indometh[3, 2]
 ```
+We can also select columns from the from data frames by name. To see the column names of the Indometh data frame, we can use the following code:
+```
+colnames(Indometh)
+```
+The are 2 different syntaxes which can be used to subset the Indometh data frame by column name:
+```
+#subset by column name using the [] syntax (also works for row names)
+Indometh[, "time"]
+#subset by column name using the $ syntax
+Indometh$time
+```
+We can select multiple rows or columns by providing a vector of numbers or names:
+```
+Indometh[, c("time", "conc")]
+```
