@@ -4,7 +4,7 @@ In this portion of the workshops we will be working with the `Indometh` dataset,
 
 ## Basic Subsetting of Data Frames
 
-We can select specific entries, rows, or columns from data frames using the following syntax with square brackets: `<data.frame>[<row number or name>, <column number or name>]` Some examples are shown below:
+We can select specific entries, rows, or columns from data frames using the following syntax with square brackets: `<data.frame>[<row number or name>, <column number or name>]`. To select a whole row or column, leave the space for the row or column blank. Some examples are shown below:
 ```
 #display the 3rd row of the Indometh data frame
 Indometh[3, ]
