@@ -56,6 +56,8 @@ If we want to view the data that we just read in, we can simply type the name of
 
 If we want to know the dimensions of a data frame, we can use the `dim` function. This function will output the number of rows in the data frame, followed by the number of columns.
 
+
+
 # Summary of What We Learned
 
 ### Reading Files
