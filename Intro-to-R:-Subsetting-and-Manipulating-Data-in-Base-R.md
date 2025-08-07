@@ -45,3 +45,17 @@ column_numbers_to_select["conc"]
 #subset the Indometh data frame based on column numbers, and save the result
 Indometh_time_conc <- Indometh[ ,column_numbers_to_select]
 ```
+
+## Subsetting Using Logical Statements
+
+So far we have demonstrated subsetting of data frames using numeric and character vectors, but we can also subset vectors using boolean or logical (TRUE/FALSE) vectors:
+```
+Indometh[, c(FALSE, TRUE, TRUE)]
+```
+We can obtain logical vectors by comparing two vectors with logical statements. The following statement generates a logical vector with TRUE values indicating positions in the subject column of the Indometh data frame where the subject is 1, and FALSE for otherwise:
+```
+Indometh$Subject == 1
+```
+The above statement if each `Indometh$Subject` is equal to 1. The `==` syntax is used to test identity, whereas the `=` syntax is used to assign a value to a variable or a parameter.  
+  
+We can 
