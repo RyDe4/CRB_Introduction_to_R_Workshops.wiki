@@ -83,13 +83,8 @@ When we eventually combine the counts data for all of the control samples, we wa
 stopifnot(all(donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id))
 stopifnot(all(donor_2_ctrl_count_data$gene_id == donor_3_ctrl_count_data$gene_id))
 ```
-The inner part of the first line, `donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id` selects the column from the `donor_1_ctrl_count_data` data frame with the name `gene_id`, and compares each element to the value of the same column in the `donor_2_ctrl_count_data` data frame. The value of this expression is a vector of boolean (TRUE/FALSE) values of the same length as the gene_id columns which indicate if each element of the gene_id columns are equal to each other. The `all()` function takes a vector of TRUE/FALSE values and has a value of TRUE only if all elements of the vector are TRUE. The `stopifnot()` function shows an error if the value provided to it is FALSE.
+The inner part of the first line, `donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id` selects the column from the `donor_1_ctrl_count_data` data frame with the name `gene_id`, and compares each element to the value of the same column in the `donor_2_ctrl_count_data` data frame. The value of this expression is a logical vector (TRUE/FALSE) of the same length as the gene_id columns which indicate if each element of the gene_id columns are equal to each other. The `all()` function takes a vector of TRUE/FALSE values and has a value of TRUE only if all elements of the vector are TRUE. The `stopifnot()` function shows an error if the value provided to it is FALSE.
 
 ## Code Breakdown Part 3: Creating the Count Data Frame
 
 When creating a count matrix with counts for each sample, we only want to include counts from the "unstranded" column of the data frame for each sample. We can define a new data frame with columns set to be equal to the the value of the unstranded column of the single sample data frame using the `data.frame` function. We then use the `rownames` function to set the row names of the data to be equal the `gene_id` column of one of the data frames. Each row will contain the counts for the gene shown in the row names for that row, since we know that input count files contained the same number of genes in the same order.
-
-# Summary of What We Learned
-
-### Reading Files
-
