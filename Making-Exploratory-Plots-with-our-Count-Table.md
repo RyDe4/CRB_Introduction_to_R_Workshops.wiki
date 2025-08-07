@@ -34,6 +34,7 @@ genes_of_interest <- c("ENSG00000232810.5",
 #get a data frame with log CPM counts for only the genes of interest
 log_cpm_select_genes <- log_cpm_filtered_table[genes_of_interest, ]
 
+#make a heatmap of only the genes of interest
 pheatmap(log_cpm_select_genes,
          scale = "row",
          cluster_rows = FALSE,
