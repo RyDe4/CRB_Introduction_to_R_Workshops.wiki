@@ -4,35 +4,57 @@ Below is some code for reformatting counts(the number of reads or read pairs map
 
 ```
 #read in the counts for the donor 1 control sample
-donor_1_ctrl_count_data = read.table("star_count_files_folder/D1_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
+donor_1_ctrl_count_data = read.table("materials/star_count_files_folder/D1_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
                                      sep = "\t",
                                      skip = 4,
                                      col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
 #read in the counts for the donor 2 control sample
-donor_2_ctrl_count_data = read.table("star_count_files_folder/D2_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
+donor_2_ctrl_count_data = read.table("materials/star_count_files_folder/D2_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
                                      skip = 4,
                                      sep = "\t",
                                      col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
 #read in the counts for the donor 2 control sample
-donor_3_ctrl_count_data = read.table("star_count_files_folder/D3_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
+donor_3_ctrl_count_data = read.table("materials/star_count_files_folder/D3_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
                                      skip = 4,
                                      sep = "\t",
                                      col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+#read in the counts for the donor 1 spike protein + IL-2 treated sample
+donor_1_spike_il2_count_data = read.table("materials/star_count_files_folder/D1_PMBC_spike_il2_trimmed_ReadsPerGene.out.tab",
+                                          skip = 4,
+                                          sep = "\t",
+                                          col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+donor_2_spike_il2_count_data = read.table("materials/star_count_files_folder/D2_PMBC_spike_il2_trimmed_ReadsPerGene.out.tab",
+                                          skip = 4,
+                                          sep = "\t",
+                                          col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+donor_3_spike_il2_count_data = read.table("materials/star_count_files_folder/D3_PMBC_spike_il2_trimmed_ReadsPerGene.out.tab",
+                                          skip = 4,
+                                          sep = "\t",
+                                          col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
 
 #check the dimensions of the data frames we have just created
 dim(donor_1_ctrl_count_data)
 dim(donor_2_ctrl_count_data)
 dim(donor_3_ctrl_count_data)
+dim(donor_1_spike_il2_count_data)
+dim(donor_2_spike_il2_count_data)
+dim(donor_3_spike_il2_count_data)
 
 #check that the gene ids appear in the same order in each file
 stopifnot(all(donor_1_ctrl_count_data$gene_id == donor_2_ctrl_count_data$gene_id))
 stopifnot(all(donor_2_ctrl_count_data$gene_id == donor_3_ctrl_count_data$gene_id))
+stopifnot(all(donor_3_ctrl_count_data$gene_id == donor_1_spike_il2_count_data$gene_id))
+stopifnot(all(donor_1_spike_il2_count_data$gene_id == donor_2_spike_il2_count_data$gene_id))
+stopifnot(all(donor_2_spike_il2_count_data$gene_id == donor_3_spike_il2_count_data$gene_id))
 
 #create count data frame for the control samples
-ctrl_count_table = data.frame("donor_1_ctrl" = donor_1_ctrl_count_data$unstranded,
-                              "donor_2_ctrl" = donor_2_ctrl_count_data$unstranded,
-                              "donor_3_ctrl" = donor_3_ctrl_count_data$unstranded)
-rownames(ctrl_count_table) = donor_1_ctrl_count_data$gene_id
+count_table = data.frame("donor_1_ctrl" = donor_1_ctrl_count_data$unstranded,
+                         "donor_1_spike_il2" = donor_1_spike_il2_count_data$unstranded,
+                         "donor_2_ctrl" = donor_2_ctrl_count_data$unstranded,
+                         "donor_2_spike_il2" = donor_2_spike_il2_count_data$unstranded,
+                         "donor_3_ctrl" = donor_3_ctrl_count_data$unstranded,
+                         "donor_3_spike_il2" = donor_3_spike_il2_count_data$unstranded)
+rownames(count_table) <- donor_1_ctrl_count_data$gene_id
 ```
 ## Code Breakdown Part 1: Reading the Files
 
