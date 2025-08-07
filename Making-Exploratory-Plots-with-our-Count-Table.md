@@ -56,3 +56,11 @@ Before visualizing or analyzing RNA-seq data, it is often a good idea to remove 
 For visualization, we will normalize our count data using the log counts-per-million (CPM) method. This method first performs total count normalization by dividing the counts by the total number of counts in each sample and then multiplying the result by a million. The log base 2 function is then applied to the result.  
   
 To perform this normalization method on our dataset, we use the `cpm()` function from edgeR. To tell R that we want to use a function from the edgeR package, we use put the name of the package followed by two colons before the name of the function. We could also have put `library("edgeR")` in out script to allow us to use functions from the edgeR package without telling R the package these functions come from each time.
+
+## Making a Heatmap of all Genes with Substantial Expression
+
+To make a heatmap of our count matrix, we use the `pheatmap()` function from the pheatmap package. This function takes as input a data frame or matrix (and optionally other input) and plots a heatmap based on the values in the data frame or matrix. By default, it clusters the rows and the columns, so that similar rows and columns are grouped together in the output. See `?pheatmap` for more information on options for this function.
+
+## Making a Heatmap for Specific Genes
+
+Since it is hard to interpret a heatmap of thousands of genes, it can sometimes be useful to make heatmap of only a select few genes of interest. In this example, we create a vector listing interesting genes and then create a subset of our count table containing only those genes, by using the list of genes as a list of row names to select from the full count table. We then use the `pheatmap()` function with the smaller table of interesting genes to make a heatmap of only those genes.
