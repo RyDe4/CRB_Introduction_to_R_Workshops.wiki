@@ -40,6 +40,8 @@ column_numbers_to_select <- c(2, 3)
 column_numbers_to_select = c(2, 3)
 #Setting the names of the elements for the vector we just defined
 names(column_numbers_to_select) = c("time", "conc")
+#Accessing the element of the column_numbers_to_select vector named "conc"
+column_numbers_to_select["conc"]
 #subset the Indometh data frame based on column numbers, and save the result
 Indometh_time_conc <- Indometh[ ,column_numbers_to_select]
 ```
