@@ -28,4 +28,12 @@ We can select multiple rows or columns by providing a vector of numbers or names
 ```
 Indometh[, c("time", "conc")]
 ```
-In the above code, we used the vector `c("time", "conc")` to select the "time" and "conc" columns of the Indometh data frame. We can define vectors in R by placing the elements for the vector within `c()`, separated by spaces.
+In the above code, we used the vector `c("time", "conc")` to select the "time" and "conc" columns of the Indometh data frame. We can define vectors in R by placing the elements for the vector within `c()`, separated by commas. Vectors can be subset with `<vector>[<element name or index>]` in a similar manner as data frames, and elements of the vector can be assigned names.
+
+## Assigning Values to Variables in R
+
+There are 2 possible syntaxes for assigning a value/object to a variable in R:
+```
+#Assigning a vector to a variable in R using the arrow syntax
+column_numbers_to_select <- c()
+```
