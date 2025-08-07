@@ -58,7 +58,7 @@ Indometh$Subject == 1
 ```
 The above statement tests if each `Indometh$Subject` is equal to 1. The `==` syntax is used to test identity, whereas the `=` syntax is used to assign a value to a variable or a parameter.  
   
-We can use this logical statement to subset the Indometh data frame to get only the data for subject 1:
+We can use this logical statement to subset the Indometh data frame to get only the rows where the Subject column is equal to 1:
 ```
 subject_1_data = Indometh[Indometh$Subject == 1, ]
 ```
