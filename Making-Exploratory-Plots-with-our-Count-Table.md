@@ -42,6 +42,7 @@ pheatmap(log_cpm_select_genes,
          treeheight_col = 0,
          fontsize = 10)
 ```
+# Code Breakdown
 
 ## Using Code From a Package
 
