@@ -21,18 +21,23 @@ pheatmap(log_cpm_filtered_table,
          treeheight_col = 0,
          fontsize = 8)
 
-#define a list of specific genes we are interested in
+#define a list of specific genes we are interested in (these genes are all from the NF-kB pathway)
 genes_of_interest <- c("ENSG00000232810.5",
                        "ENSG00000136244.12",
                        "ENSG00000109320.14",
                        "ENSG00000125538.12",
                        "ENSG00000169429.13",
-                       "ENSG00000101017.15",
-                       "ENSG00000101457.13",
-                       "ENSG00000124104.19")
+                       "ENSG00000101017.15")
+names(genes_of_interest) <- c("TNF",
+                              "IL6",
+                              "NFKB1",
+                              "IL1B",
+                              "IL8",
+                              "CD40")
 
 #get a data frame with log CPM counts for only the genes of interest
 log_cpm_select_genes <- log_cpm_filtered_table[genes_of_interest, ]
+rownames(log_cpm_select_genes) <- names(genes_of_interest)
 
 #make a heatmap of only the genes of interest
 pheatmap(log_cpm_select_genes,
