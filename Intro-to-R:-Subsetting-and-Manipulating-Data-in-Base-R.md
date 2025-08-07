@@ -56,6 +56,15 @@ We can obtain logical vectors by comparing two vectors with logical statements. 
 ```
 Indometh$Subject == 1
 ```
-The above statement if each `Indometh$Subject` is equal to 1. The `==` syntax is used to test identity, whereas the `=` syntax is used to assign a value to a variable or a parameter.  
+The above statement tests if each `Indometh$Subject` is equal to 1. The `==` syntax is used to test identity, whereas the `=` syntax is used to assign a value to a variable or a parameter.  
   
-We can 
+We can use this logical statement to subset the Indometh data frame to get only the data for subject 1:
+```
+subject_1_data = Indometh[Indometh$Subject == 1, ]
+```
+In addition to testing for equality we can also use `>`, `<`, `>=`, and `<=` to compare the size of values, and we can use `!=` to test if values are not equal to each other.
+```
+#get the times (in hours since injection) when subject 1 had an Indometh concentration greater than 0.5
+subject_1_data$time[subject_1_data$conc > 0.5]
+```
+We can chain logical statements together using the and operator `&` , the or operator `|`, or other similar operators. We can also use the `!` operator to negate a statement or logical vector (flip all TRUE to FALSE and FALSE to TRUE).
