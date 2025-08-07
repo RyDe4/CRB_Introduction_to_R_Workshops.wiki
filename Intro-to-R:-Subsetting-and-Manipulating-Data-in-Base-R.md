@@ -35,5 +35,11 @@ In the above code, we used the vector `c("time", "conc")` to select the "time" a
 There are 2 possible syntaxes for assigning a value/object to a variable in R:
 ```
 #Assigning a vector to a variable in R using the arrow syntax
-column_numbers_to_select <- c()
+column_numbers_to_select <- c(2, 3)
+#Assigning a vector to a variable in R using the = syntax
+column_numbers_to_select = c(2, 3)
+#Setting the names of the elements for the vector we just defined
+names(column_numbers_to_select) = c("time", "conc")
+#subset the Indometh data frame based on column numbers, and save the result
+Indometh_time_conc <- Indometh[ ,column_numbers_to_select]
 ```
