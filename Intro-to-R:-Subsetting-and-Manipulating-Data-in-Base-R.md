@@ -13,7 +13,7 @@ Indometh[, 2]
 #display the value in the 3rd row and the second column
 Indometh[3, 2]
 ```
-We can also select columns from the from data frames by name. To see the column names of the Indometh data frame, we can use the following code:
+We can also select columns from data frames by name. To see the column names of the Indometh data frame, we can use the following code:
 ```
 colnames(Indometh)
 ```
