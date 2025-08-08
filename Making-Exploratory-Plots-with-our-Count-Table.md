@@ -9,12 +9,11 @@ library("pheatmap")
 #filter out genes with low expression
 count_table_filtered <- count_table[rowMeans(count_table) >= 20, ]
 
-#normalize the data in the count matrix to log CPMs
-log_cpm_filtered_table <- edgeR::cpm(count_table_filtered,
-                                     log = TRUE)
+#normalize the data in the count matrix to CPMs
+cpm_filtered_table <- edgeR::cpm(count_table_filtered)
 
 #make a heatmap of all genes
-pheatmap(log_cpm_filtered_table,
+pheatmap(cpm_filtered_table,
          scale = "row",
          show_rownames = FALSE,
          treeheight_row = 0, 
@@ -35,12 +34,12 @@ names(genes_of_interest) <- c("TNF",
                               "IL8",
                               "CD40")
 
-#get a data frame with log CPM counts for only the genes of interest
-log_cpm_select_genes <- log_cpm_filtered_table[genes_of_interest, ]
-rownames(log_cpm_select_genes) <- names(genes_of_interest)
+#get a data frame with CPM counts for only the genes of interest
+cpm_select_genes <- cpm_filtered_table[genes_of_interest, ]
+rownames(cpm_select_genes) <- names(genes_of_interest)
 
 #make a heatmap of only the genes of interest
-pheatmap(log_cpm_select_genes,
+pheatmap(cpm_select_genes,
          scale = "row",
          cluster_rows = FALSE,
          treeheight_row = 0, 
