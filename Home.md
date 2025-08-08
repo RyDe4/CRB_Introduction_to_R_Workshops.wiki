@@ -1,1 +1,7 @@
-This series of workshops on R will introduce attendees to the Basics of R and prepare them to perform differential expression analyses on RNA-seq data using popular R packages such as DESeq2.
+This series of workshops on R will introduce attendees to the Basics of R and prepare them to perform differential expression analyses on RNA-seq data using popular R packages such as DESeq2.  
+  
+The first workshop will aim to cover material from the following pages:
+* Subsetting and Manipulating Data in Base R
+* Functions in R
+* Making a Count Table
+* Making Exploratory Plots with our Count Table
