@@ -58,7 +58,7 @@ Before visualizing or analyzing RNA-seq data, it is often a good idea to remove 
 
 ## Normalizing the Data
 
-For visualization, we will normalize our count data using the log counts-per-million (CPM) method. This method first performs total count normalization by dividing the counts by the total number of counts in each sample and then multiplying the result by a million. The log base 2 function is then applied to the result.  
+For visualization, we will normalize our count data using the counts-per-million (CPM) method. This method first performs total count normalization by dividing the counts by the total number of counts in each sample and then multiplying the result by a million.
   
 To perform this normalization method on our dataset, we use the `cpm()` function from edgeR. To tell R that we want to use a function from the edgeR package, we use put the name of the package followed by two colons before the name of the function. We could also have put `library("edgeR")` in out script to allow us to use functions from the edgeR package without telling R the package these functions come from each time.
 
