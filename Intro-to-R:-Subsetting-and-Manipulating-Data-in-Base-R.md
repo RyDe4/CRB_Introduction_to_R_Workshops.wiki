@@ -70,5 +70,5 @@ subject_1_data$time[subject_1_data$conc > 0.5]
 We can chain logical statements together using the and operator `&` , the or operator `|`, or other similar operators. We can also use the `!` operator to negate a statement or logical vector (flip all TRUE to FALSE and FALSE to TRUE).
 ```
 #get the times that subject 1 has an Indometh concentration greater than 0.5
-Indometh$time[Indometh$Subject == 1 & Indometh$conc > 0.5, ]
+Indometh$time[Indometh$Subject == 1 & Indometh$conc > 0.5]
 ```
