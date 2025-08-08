@@ -15,7 +15,7 @@ my_func = function(my_input) {
 #run the function with the number 10 as input
 my_func(my_input = 10)
 ```
-The general form for defining a function in R is `name_of_function = function(<inputs ...>) {<code to run>}`. The output of the function is defined using `return()`. Some functions, such as those which create plots, my not return anything.
+The general form for defining a function in R is `name_of_function = function(<inputs ...>) {<code to run>}`. The output of the function is defined using `return()`.
 
 ## Example: A Function to get the Average Concentration for a Selected Subject from the Indometh Dataset
 
