@@ -23,10 +23,12 @@ donor_1_spike_il2_count_data = read.table("materials/star_count_files_folder/D1_
                                           skip = 4,
                                           sep = "\t",
                                           col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+#read in the counts for the donor 2 spike protein + IL-2 treated sample
 donor_2_spike_il2_count_data = read.table("materials/star_count_files_folder/D2_PMBC_spike_il2_trimmed_ReadsPerGene.out.tab",
                                           skip = 4,
                                           sep = "\t",
                                           col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+#read in the counts for the donor 3 spike protein + IL-2 treated sample
 donor_3_spike_il2_count_data = read.table("materials/star_count_files_folder/D3_PMBC_spike_il2_trimmed_ReadsPerGene.out.tab",
                                           skip = 4,
                                           sep = "\t",
