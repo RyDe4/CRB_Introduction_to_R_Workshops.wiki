@@ -10,7 +10,7 @@ We can select specific entries, rows, or columns from data frames using the foll
 Indometh[3, ]
 #display the 2nd column of the Indometh data frame
 Indometh[, 2]
-#display the value in the 3rd column and the second row
+#display the value in the 3rd row and the second column
 Indometh[3, 2]
 ```
 We can also select columns from the from data frames by name. To see the column names of the Indometh data frame, we can use the following code:
