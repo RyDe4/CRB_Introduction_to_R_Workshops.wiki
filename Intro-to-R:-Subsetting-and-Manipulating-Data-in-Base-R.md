@@ -52,7 +52,7 @@ So far we have demonstrated subsetting of data frames using numeric and characte
 ```
 Indometh[, c(FALSE, TRUE, TRUE)]
 ```
-We can obtain logical vectors by comparing two vectors with logical statements. The following statement generates a logical vector with TRUE values indicating positions in the subject column of the Indometh data frame where the subject is 1, and FALSE for otherwise:
+We can obtain logical vectors using logical statements/tests. The following statement generates a logical vector with TRUE values indicating positions in the subject column of the Indometh data frame where the subject is 1, and FALSE for otherwise:
 ```
 Indometh$Subject == 1
 ```
