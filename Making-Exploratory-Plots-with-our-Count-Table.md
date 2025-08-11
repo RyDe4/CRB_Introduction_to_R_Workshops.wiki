@@ -6,11 +6,11 @@ Now that we have created a count table, we can start making some exploratory plo
 library("pheatmap")
 
 
-#filter out genes with low expression
-count_table_filtered <- count_table[rowMeans(count_table) >= 20, ]
-
 #normalize the data in the count matrix to CPMs
-cpm_filtered_table <- edgeR::cpm(count_table_filtered)
+cpm_table <- edgeR::cpm(count_table)
+
+#filter out genes with low expression
+cpm_filtered_table <- cpm_table[rowMeans(cpm_table) >= 1, ]
 
 #make a heatmap of all genes
 pheatmap(cpm_filtered_table,
