@@ -9,7 +9,7 @@ library("pheatmap")
 #normalize the data in the count matrix to CPMs
 cpm_table <- edgeR::cpm(count_table)
 
-#filter out genes with low expression
+#retain only genes with mean expression of at least 1 CPM
 cpm_filtered_table <- cpm_table[rowMeans(cpm_table) >= 1, ]
 
 #make a heatmap of all genes
