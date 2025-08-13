@@ -1,4 +1,4 @@
-# What is dplyr (and tidyr)
+## What is dplyr (and tidyr)
 
 The R package dplyr contains an assortment of functions that allow users to accomplish many simple tasks that can be performed by base R, but with a syntax that some people find more intuitive. dplyr is almost like a separate programming language within R.
 
