@@ -40,4 +40,8 @@ In dplyr, the `slice` function can be used to select rows. We can select columns
 myeloid_marker_data[, 7]
 #selecting a column by number using the select function from dplyr
 select(myeloid_marker_data, 7)
+#selecting multiple columns by name in base R
+myeloid_marker_data[ ,c("gene", "avg_logFC")]
+#selecting multiple columns by name using the select function from dplyr
+select(myeloid_marker_data, gene | avg_logFC)
 ``` 
