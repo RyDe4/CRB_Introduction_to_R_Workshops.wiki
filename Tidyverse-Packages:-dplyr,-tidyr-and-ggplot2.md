@@ -22,4 +22,14 @@ You can inspect the myeloid marker data that you have just read in to your envir
 
 ## Performing Basic Subsetting Operations with dplyr
 
-In base R, 
+We have previously learned how to subset data frames in base R using the square bracket syntax. dplyr provides alternative ways to subset data frames which uses functions. The code below provides an example of selecting rows from `myeloid_marker_data` by number using base R, as well as with dplyr:
+```
+#select a row from the myeloid_marker_data data frame by number using base R
+myeloid_marker_data[3, ]
+#select a row from the myeloid_marker_data data frame by number using the slice function from dplyr
+slice(myeloid_marker_data, 3)
+#select multiple rows from the myeloid_marker data frame using base R
+myeloid_marker_data[c(3, 5), ]
+#select multiple rows from the myeloid_marker data frame using the slice function from dplyr
+slice(myeloid_marker_data, c(3, 5))
+```
