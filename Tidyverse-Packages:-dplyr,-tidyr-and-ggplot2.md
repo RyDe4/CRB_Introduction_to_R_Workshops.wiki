@@ -165,3 +165,22 @@ This will count the number of "markers" are present in `myeloid_marker_data` for
 ## Exercise 2 
 
 Count the number of markers **for each cluster** in the data frame that have a p_val_adj < 0.05 and(&) avg_logFC > 0.25 (significant positive markers), and save the result as `cluster_marker_count`.
+
+## geom_col() vs geom_bar()
+
+If we want to make a bar plot of the number of markers in each cluster, we can do so using `ggplot()` with `geom_col()` with the output of the previous excercise:
+```
+#make a bar plot of the number of markers per cluster
+ggplot(cluster_marker_count, aes(x = cluster, y = num_markers_per_cluster)) +
+  geom_col()
+``` 
+
+We can also make a similar bar plot with data that hasn't yet been summarized to count the number of markers per cluster by using geom_bar() instead of geom_col():
+```
+#make a new version of the myeloid marker data which is filtered more strictly
+myeloid_markers_extra_filters = myeloid_marker_data %>%
+                                filter(p_val_adj < 0.05 & avg_logFC > 0.25)
+#make bar plot of number of markers per cluster
+ggplot(myeloid_markers_extra_filters, aes(x = cluster)) +
+  geom_bar()
+```
