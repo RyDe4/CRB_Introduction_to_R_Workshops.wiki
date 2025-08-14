@@ -210,7 +210,7 @@ ggplot(myeloid_select_markers_data, aes(x = cluster, y = gene, size = pct.1, col
 
 First, we define a vector containing the names of genes we are interested in. Then, filter our marker dataset to only the selected genes, using the `%in%` operator. The `%in%` operator tests if values on the left side of the operator are in the vector on the right side of the operator.
 
-Then, 
+Once we have selected data for our genes of interest, we can then plot the data with ggplot. We set the x aesthetic to cluster and the y aesthetic to gene to create a gene X cluster grid of points. We use the size aesthetic to change the size of the points based on the percentage of cells in each cluster express the selected genes. We use the color aesthetic to change the color of the points based on the average log 2 fold change for each gene between each cluster and other cells in the data set. Note that when using `geom_point()` we use the `color` aesthetic to set the color of the points, whereas when using `geom_col()` we used `fill` to set the color of the points.
 
 ## Exercise 3
 
