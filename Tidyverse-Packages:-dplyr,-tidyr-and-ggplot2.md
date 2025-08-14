@@ -12,7 +12,7 @@ Read the myeloid cell marker dataset into your R environment using the following
 myeloid_marker_data = read.csv("materials/myeloid_markers.csv")
 ```
 You can inspect the myeloid marker data that you have just read in to your environment by clicking on myeloid_marker_data in the Environment pane, or by typing `myeloid_marker_data` and hitting enter. You can also list the column names of this data frame using `colnames(myeloid_marker_data)`. The meaning of the columns is as follows:
-* `p_val`: An uncorrected p-value indicating the significance of the difference in expression of `gene` between `cluster` and all other clusters in the dataset.
+* `p_val`: An uncorrected p-value indicating the significance of the difference in expression of `gene` between `cluster` and all other cells in the dataset.
 * `avg_logFC`: The average log fold change of `gene` between `cluster` and all other clusters in the dataset. Log fold change is typically the log base 2 of the ratio of the abundance of gene in 1 condition vs another condition ie log2(count in condition 1/count in condition 2). The log base 2 fold change is 1 when the abundance of a gene has doubled between condition 1 and condition 2.
 * `pct.1`: The percentage of cells in `cluster` which express `gene`.
 * `pct.2`: The percentage of cells in all clusters other than `cluster` which express `gene`.
