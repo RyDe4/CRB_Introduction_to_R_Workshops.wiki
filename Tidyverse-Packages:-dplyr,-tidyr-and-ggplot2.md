@@ -142,8 +142,22 @@ KIT_data = myeloid_marker_data %>%
            rename(in_cluster_expressing = pct.1, out_of_cluster_expressing = pct.2) %>% 
            mutate(diff_pct_expressing = in_cluster_expressing - out_of_cluster_expressing)
 ```
+We don't have to specify the input data frame to functions when using the `%>%` operator because the output of whatever came before the `%>%` is assumed to be the main input of the function that comes after.
 
 ## Performing Computations on Groups of Rows using group_by() and summarize()
 
+If we want to perform computation on groups of rows we can use the `group_by()` function. We can combine the `group_by()` function with the `summarise()` function to compute the average p-value for each cluster as follows:
+```
+#compute the average p-value per cluster(not a very interesting or meaningful metric for this dataset)
+myeloid_marker_data %>%
+group_by(cluster) %>%
+summarise(mean_p_val = mean(p_val))
+```
 
-
+If we want to count the number of rows in the data frame for each cluster, we can use the `n()` function within the `summarise()` function to do this:
+```
+myeloid_marker_data %>%
+group_by(cluster) %>%
+summarise(num_markers_per_cluster = n())
+```
+This will count the number of "markers" are present in `myeloid_marker_data` for each cell type. It appears that the myeloid marker data file was filtered previously to only include gene X cluster combinations where the absolute value of the log fold change was greater than 0.25. This means that there will be markers in the data frame that are not statistically significant, and also negative markers with significantly lower expression in the cluster of interest than in the rest of the dataset.
