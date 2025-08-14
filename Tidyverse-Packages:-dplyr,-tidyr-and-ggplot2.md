@@ -189,4 +189,4 @@ ggplot(myeloid_markers_extra_filters, aes(x = cluster)) +
 
 ## Making a Volcano Plot/Scatterplots
 
-We have seen previously how to make bar plots, in this section we will learn how to use ggplot2 to make scatterplot style plots. 
+We have seen previously how to make bar plots, in this section we will learn how to use ggplot2 to make scatterplot style plots. More specifically, we will plotting data from the `mast_cell_marker_data` data frame we created earlier to make a volcano plot. Volcano plots show the log base 2 fold change of genes between two conditions on the x axis, and a negative logged p-value on the y axis.
