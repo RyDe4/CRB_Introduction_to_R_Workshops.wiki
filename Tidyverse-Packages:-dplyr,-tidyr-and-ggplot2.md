@@ -175,7 +175,7 @@ ggplot(cluster_marker_count, aes(x = cluster, y = num_markers_per_cluster)) +
   geom_col()
 ``` 
 
-We can also make a similar bar plot with data that hasn't yet been summarized to count the number of markers per cluster by using geom_bar() instead of geom_col():
+We can also make a similar bar plot with data that hasn't yet been summarized to count the number of markers per cluster by using `geom_bar()` instead of `geom_col()`:
 ```
 #make a new version of the myeloid marker data which is filtered more strictly
 myeloid_markers_extra_filters = myeloid_marker_data %>%
@@ -184,3 +184,5 @@ myeloid_markers_extra_filters = myeloid_marker_data %>%
 ggplot(myeloid_markers_extra_filters, aes(x = cluster)) +
   geom_bar()
 ```
+
+`geom_bar()` will automatically count the number of occurrences of values for the x aesthetic, and will use those counts to determine the the height of the bars, instead of using the y aesthetic for bar heights like `geom_col()` would. 
