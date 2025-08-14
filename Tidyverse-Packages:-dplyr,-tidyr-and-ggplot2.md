@@ -85,4 +85,13 @@ Now, lets make the bars of the bar plot different colors:
 ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
   geom_col()
 ```
-The `fill` argument for the `aes()` function controls the color of the interior of the bars being plotted, where as the `color` argument controls the color of the outline of the bars.
+The `fill` argument for the `aes()` function controls the color of the interior of the bars being plotted, where as the `color` argument controls the color of the outline of the bars.  
+  
+If we want to change the axis labels, we can do so as follows:
+```
+#change the axis labels
+ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
+  geom_col() +
+  xlab("Cell Type") +
+  ylab("Fraction Cells Expressing KIT")
+```
