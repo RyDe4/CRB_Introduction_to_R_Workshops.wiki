@@ -189,4 +189,20 @@ ggplot(myeloid_markers_extra_filters, aes(x = cluster)) +
 
 ## Making a Volcano Plot/Scatterplots
 
-We have seen previously how to make bar plots, in this section we will learn how to use ggplot2 to make scatterplot style plots. More specifically, we will plotting data from the `mast_cell_marker_data` data frame we created earlier to make a volcano plot. Volcano plots show the log base 2 fold change of genes between two conditions on the x axis, and a negative logged p-value on the y axis. In the case of our dataset, the x axis will be the `avg_logFC` column of the `mast_cell_marker_data` data frame which is the equal to log2(mean counts for gene in cluster/mean counts of gene outside of cluster). A value of 1 for `avg_logFC` would indicate a doubling in expression of `gene` within `cluster` when compared to all cells not in `cluster`. A value of -1 for `avg_logFC` would indicate a halving of expression of `gene` in cluster compared to all cells not in `cluster`.
+We have seen previously how to make bar plots, in this section we will learn how to use ggplot2 to make scatterplot style plots. More specifically, we will plotting data from the `mast_cell_marker_data` data frame we created earlier to make a volcano plot. Volcano plots show the log base 2 fold change of genes between two conditions on the x axis, and a negative logged p-value on the y axis. In the case of our dataset, the x axis will be the `avg_logFC` column of the `mast_cell_marker_data` data frame which is the equal to log2(mean counts for gene in cluster/mean counts of gene outside of cluster). A value of 1 for `avg_logFC` would indicate a doubling in expression of `gene` within `cluster` when compared to all cells not in `cluster`. A value of -1 for `avg_logFC` would indicate a halving of expression of `gene` in cluster compared to all cells not in `cluster`. The y axis of our volcano plot will be `-1*log10(p_val_adj)` (An asterix is used for multiplication in R). This transformation of the `p_val_adj` column will lead to more significant genes appearing higher up the y axis.
+```
+#make volcano plot for mast cells
+ggplot(data = mast_cell_marker_data, mapping = aes(x = avg_logFC, y = -1*log(p_val_adj))) +
+  geom_point()
+```
+
+This plot doesn't look quite as nice as a volcano plot for a bulk RNA-seq dataset would, since genes with low logFC have been filtered out already and there are many genes with very small adjusted p-values, stretching the y-axis.  
+  
+In its current state, our volcano plot isn't very informative. We could make it more informative by adding labels for gene names. We will do this by adding the label aesthetic within the `aes()` function and using `geom_text()` rather than `geom_point()`:
+```
+#add labels for gene names
+ggplot(data = mast_cell_marker_data, mapping = aes(x = avg_logFC, y = -1*log(p_val_adj), label = gene)) +
+  geom_text()
+```
+
+This produces a plot which illegible, since there are too many genes to label without the labels overlapping. If we choose a small selection of genes to label, we may be able to make a plot that is more legible 
