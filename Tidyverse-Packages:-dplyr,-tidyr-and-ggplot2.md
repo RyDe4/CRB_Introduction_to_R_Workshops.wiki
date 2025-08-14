@@ -61,4 +61,6 @@ KIT_data = filter(myeloid_marker_data, gene == "KIT)
 
 Remember, `=` is used to assign values to a name, variable, or argument, whereas `==` is used to test equality.
 
-## Making a 
+## Making a Simple Barplot using ggplot2
+
+Using the `KIT_data` data frame we created in the previous section, lets make a barplot showing the percentage of cells of each type which express KIT.
