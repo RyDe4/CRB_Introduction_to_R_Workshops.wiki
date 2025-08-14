@@ -63,4 +63,9 @@ Remember, `=` is used to assign values to a name, variable, or argument, whereas
 
 ## Making a Simple Barplot using ggplot2
 
-Using the `KIT_data` data frame we created in the previous section, lets make a barplot showing the percentage of cells of each type which express KIT.
+Using the `KIT_data` data frame we created in the previous section, lets make a barplot showing the percentage of cells of each type which express KIT. But first, lets rename the `pct.1` column and `pct.2` column to more interpretative names:
+```
+#rename columns using the dplyr rename function
+KIT_data = rename(KIT_data, in_cluster_expressing = pct.1, out_of_cluster_expressing = pct.2)
+```
+
