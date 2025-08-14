@@ -161,3 +161,7 @@ group_by(cluster) %>%
 summarise(num_markers_per_cluster = n())
 ```
 This will count the number of "markers" are present in `myeloid_marker_data` for each cell type. It appears that the myeloid marker data file was filtered previously to only include gene X cluster combinations where the absolute value of the log fold change was greater than 0.25. This means that there will be markers in the data frame that are not statistically significant, and also negative markers with significantly lower expression in the cluster of interest than in the rest of the dataset.
+
+## Exercise 2 
+
+Count the number of markers **for each cluster** in the data frame have a p_val_adj < 0.05 and avg_logFC > 0.25.
