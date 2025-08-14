@@ -126,6 +126,15 @@ ggplot(KIT_data, aes(x = cluster, y = diff_pct_expressing, fill = cluster)) +
   labs(fill = "Cell Type")
 ```
 
+## The %>% (Pipe) Operator
+
+To create the `KIT_data` data frame that we have currently, we first subset the `myeloid_marker_data` data frame using `filter()` to only contain data for the KIT gene, then we renamed some of the columns, and then we created a new column for the KIT data frame using `mutate()`. We did this using multiple lines of code:
+```
+KIT_data = filter(myeloid_marker_data, gene == "KIT)
+KIT_data = rename(KIT_data, in_cluster_expressing = pct.1, out_of_cluster_expressing = pct.2)
+KIT_data = mutate(KIT_data, diff_pct_expressing = in_cluster_expressing - out_of_cluster_expressing)
+```
+
 ## Performing Computations on Groups of Rows using group_by() and summarize()
 
 
