@@ -187,6 +187,8 @@ ggplot(myeloid_markers_extra_filters, aes(x = cluster)) +
 
 `geom_bar()` will automatically count the number of occurrences of values for the x aesthetic, and will use those counts to determine the the height of the bars, instead of using the y aesthetic for bar heights like `geom_col()` would. 
 
+## Make Dot Plot of Key Myeloid Cell Markers
+
 ## Making a Volcano Plot/Scatterplots
 
 We have seen previously how to make bar plots, in this section we will learn how to use ggplot2 to make scatterplot style plots. More specifically, we will plotting data from the `mast_cell_marker_data` data frame we created earlier to make a volcano plot. Volcano plots show the log base 2 fold change of genes between two conditions on the x axis, and a negative logged p-value on the y axis. In the case of our dataset, the x axis will be the `avg_logFC` column of the `mast_cell_marker_data` data frame which is the equal to log2(mean counts for gene in cluster/mean counts of gene outside of cluster). A value of 1 for `avg_logFC` would indicate a doubling in expression of `gene` within `cluster` when compared to all cells not in `cluster`. A value of -1 for `avg_logFC` would indicate a halving of expression of `gene` in cluster compared to all cells not in `cluster`. The y axis of our volcano plot will be `-1*log10(p_val_adj)` (An asterix is used for multiplication in R). This transformation of the `p_val_adj` column will lead to more significant genes appearing higher up the y axis.
