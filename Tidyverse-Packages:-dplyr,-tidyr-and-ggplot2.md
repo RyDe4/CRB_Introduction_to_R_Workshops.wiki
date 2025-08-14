@@ -77,6 +77,8 @@ ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing)) +
 ```
 When creating plots with ggplot2, we always start out using the `ggplot()` function. The two main inputs (arguments) for the `ggplot()` function are the data frame containing the data to plot, and a mapping which associates data frame columns with elements of the plot. We usually define the mapping with the `aes()` function. The `aes()` function lets us associate data frame columns with axes, colors, plot element sizes, and more.  
   
+After the `ggplot()` function, we use the `+` sign to add visual elements to our plot. The `geom_col()` function adds bar plot style bars to the plot, with the height of the bars reflecting values in the data. 
+  
 Now, lets make the bars of the bar plot different colors:
 ```
 #make the columns different colors
