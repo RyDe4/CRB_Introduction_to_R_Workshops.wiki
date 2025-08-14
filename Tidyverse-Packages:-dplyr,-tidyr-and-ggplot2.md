@@ -135,6 +135,14 @@ KIT_data = rename(KIT_data, in_cluster_expressing = pct.1, out_of_cluster_expres
 KIT_data = mutate(KIT_data, diff_pct_expressing = in_cluster_expressing - out_of_cluster_expressing)
 ```
 
+If we want to combine all of these operations into a single step, we can do this using the `%>%` operator to pass the output from from function as the main input the the next function:
+```
+KIT_data = myeloid_marker_data %>% 
+           filter(gene == "KIT") %>%
+           rename(in_cluster_expressing = pct.1, out_of_cluster_expressing = pct.2) %>% 
+           mutate(diff_pct_expressing = in_cluster_expressing - out_of_cluster_expressing)
+```
+
 ## Performing Computations on Groups of Rows using group_by() and summarize()
 
 
