@@ -125,3 +125,8 @@ ggplot(KIT_data, aes(x = cluster, y = diff_pct_expressing, fill = cluster)) +
   xlab("Cell Type") +
   labs(fill = "Cell Type")
 ```
+
+## Performing Computations on Groups of Rows using group_by() and summarize()
+
+
+
