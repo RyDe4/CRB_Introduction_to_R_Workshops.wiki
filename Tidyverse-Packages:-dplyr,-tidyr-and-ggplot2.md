@@ -69,3 +69,9 @@ Using the `KIT_data` data frame we created in the previous section, lets make a 
 KIT_data = rename(KIT_data, in_cluster_expressing = pct.1, out_of_cluster_expressing = pct.2)
 ```
 
+Now, we will make a barplot showing the percentage of cells of each type which express KIT using ggplot2:
+```
+#create a barplot
+ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing)) +
+  geom_col()
+```
