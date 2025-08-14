@@ -186,3 +186,5 @@ ggplot(myeloid_markers_extra_filters, aes(x = cluster)) +
 ```
 
 `geom_bar()` will automatically count the number of occurrences of values for the x aesthetic, and will use those counts to determine the the height of the bars, instead of using the y aesthetic for bar heights like `geom_col()` would. 
+
+## Making a Volcano Plot/Scatterplots
