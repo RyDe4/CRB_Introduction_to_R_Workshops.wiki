@@ -69,9 +69,18 @@ Using the `KIT_data` data frame we created in the previous section, lets make a 
 KIT_data = rename(KIT_data, in_cluster_expressing = pct.1, out_of_cluster_expressing = pct.2)
 ```
 
-Now, we will make a barplot showing the percentage of cells of each type which express KIT using ggplot2:
+Now, we will make a bar plot showing the percentage of cells of each type which express KIT using ggplot2:
 ```
-#create a barplot
+#create a bar plot showing the percentage of each cell type expressing KIT
 ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing)) +
   geom_col()
 ```
+When creating plots with ggplot2, we always start out using the `ggplot()` function. The two main inputs (arguments) for the `ggplot()` function are the data frame containing the data to plot, and a mapping which associates data frame columns with elements of the plot. We usually define the mapping with the `aes()` function. The `aes()` function lets us associate data frame columns with axes, colors, plot element sizes, and more.  
+  
+Now, lets make the bars of the bar plot different colors:
+```
+#make the columns different colors
+ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
+  geom_col()
+```
+The `fill` argument for the `aes()` function controls the color of the interior of the bars being plotted, where as the `color` argument controls the color of the outline of the bars.
