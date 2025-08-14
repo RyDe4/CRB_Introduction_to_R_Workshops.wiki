@@ -190,6 +190,31 @@ ggplot(myeloid_markers_extra_filters, aes(x = cluster)) +
 ## Make Dot Plot of Key Myeloid Cell Markers
 
 If we want to make a plot that isn't a bar plot with ggplot2, there are various other geom functions available in ggplot2 available to make boxplots, violin plots, scatter plots and more. In this example, we will use `geom_point()` to make a dot plot showing the expression levels of multiple genes across the myeloid cell type clusters. While `geom_point()` is usually used with continuous x and y aesthetics to make scatterplot type plots, here we will use it with discrete x and y axis data.
+```
+#make list of marker genes
+marker_genes_to_plot = c("CD207",
+                         "IL8",
+                         "TPSAB1",
+                         "LYZ",
+                         "CPA3",
+                         "KIT")
+#filter the myeloid marker data to only contain the marker genes we are interested in
+myeloid_select_markers_data = filter(myeloid_marker_data, gene %in% marker_genes_to_plot)
+#use ggplot to plot the expression of the selected marker genes in each cluster
+ggplot(myeloid_select_markers_data, aes(x = cluster, y = gene, size = pct.1, color = avg_logFC)) +
+  geom_point() +
+  xlab("Cell Type") +
+  ylab("Gene") +
+  scale_color_gradient(low = "dodgerblue", high = "red3")
+```
+
+First, we define a vector containing the names of genes we are interested in. Then, filter our marker dataset to only the selected genes, using the `%in%` operator. The `%in%` operator tests if values on the left side of the operator are in the vector on the right side of the operator.
+
+Then, 
+
+## Exercise 3
+
+Modify the legend titles for the dot plot from the previous section to read "Fraction Cells Expressing" and "log 2 Fold Change".
 
 ## Making a Volcano Plot/Scatterplots
 
