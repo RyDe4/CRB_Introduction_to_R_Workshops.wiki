@@ -95,3 +95,33 @@ ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
   xlab("Cell Type") +
   ylab("Fraction Cells Expressing KIT")
 ```
+
+If we want to change the legend label, we can use the `labs()` function. Since the legend is showing the fill currently, we will set the `fill` argument of `labs()` to be equal to the new legend title:
+```
+ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
+  geom_col() +
+  xlab("Cell Type") +
+  ylab("Fraction Cells Expressing KIT") +
+  labs(fill = "Cell Type")
+```
+
+## Exercise 1
+
+Try modifying the bar plot we just created so that the color of the bars shows the average logFC in KIT expression between the selected cluster and other clusters(hint: this value is in the avg_logFC column). Don't forget to change the legend title!
+
+## Computing New Data Frame Columns with mutate()
+
+Previously, we plotted the percentage of cells in each cluster which expressed KIT. But what if we wanted to plot the difference in the percentage of cells that express KIT in the selected cluster, and the percentage of cells in the entire dataset which express KIT? To do this, we need to create a new column for the `KIT_data` data frame containing the difference between the `in_cluster_expressing` column and the `out_of_cluster_expressing` columns. We can accomplish this with the `mutate()` function:
+
+```
+#add diff_pct_expressing column to the KIT_data data frame
+KIT_data = mutate(KIT_data, diff_pct_expressing = in_cluster_expressing - out_of_cluster_expressing)
+```
+Now, we can make a bar plot using the new column we just created:
+```
+#make barplot of diff_pct_expressing
+ggplot(KIT_data, aes(x = cluster, y = diff_pct_expressing, fill = cluster)) +
+  geom_col() +
+  xlab("Cell Type") +
+  labs(fill = "Cell Type")
+```
