@@ -221,3 +221,5 @@ ggplot(data = mast_cell_marker_data, mapping = aes(x = avg_logFC, y = -1*log(p_v
   geom_point() +
   geom_label()
 ```
+
+Our volcano plot could still use with some more changes to make it more interpretable. We will continue improving this volcano plot in later workshops when we learn to analyze bulk RNA-seq data.
