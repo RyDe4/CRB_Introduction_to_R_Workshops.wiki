@@ -164,4 +164,4 @@ This will count the number of "markers" are present in `myeloid_marker_data` for
 
 ## Exercise 2 
 
-Count the number of markers **for each cluster** in the data frame that have a p_val_adj < 0.05 and(&) avg_logFC > 0.25 (significant positive markers), and save the result as `num_markers_per_cluster`.
+Count the number of markers **for each cluster** in the data frame that have a p_val_adj < 0.05 and(&) avg_logFC > 0.25 (significant positive markers), and save the result as `cluster_marker_count`.
