@@ -45,3 +45,17 @@ myeloid_marker_data[ ,c("gene", "avg_logFC")]
 #selecting multiple columns by name using the select function from dplyr
 select(myeloid_marker_data, gene | avg_logFC)
 ``` 
+
+We can filter rows of data frames based on logical conditions using the `filter()` function from dplyr:
+```
+#get only mast cell rows using base R
+mast_cell_marker_data = myeloid_marker_data[myeloid_marker_data$cluster == "Mast", ]
+#get only mast cell data using filter() from dplyr
+mast_cell_marker_data = filter(myeloid_marker_data, cluster == "Mast")
+
+#get only KIT gene rows using base R
+KIT_data = myeloid_marker_data[myeloid_marker_data$gene == "KIT", ]
+#get only data for the KIT gene using filter() from dplyr
+KIT_data = filter(myeloid_marker_data, gene == "KIT)
+```
+
