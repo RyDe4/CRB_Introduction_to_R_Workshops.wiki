@@ -43,7 +43,7 @@ select(myeloid_marker_data, 7)
 #selecting multiple columns by name in base R
 myeloid_marker_data[ ,c("gene", "avg_logFC")]
 #selecting multiple columns by name using the select function from dplyr
-select(myeloid_marker_data, gene | avg_logFC)
+select(myeloid_marker_data, gene, avg_logFC)
 ``` 
 
 We can filter rows of data frames based on logical conditions using the `filter()` function from dplyr:
