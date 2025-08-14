@@ -205,4 +205,17 @@ ggplot(data = mast_cell_marker_data, mapping = aes(x = avg_logFC, y = -1*log(p_v
   geom_text()
 ```
 
-This produces a plot which illegible, since there are too many genes to label without the labels overlapping. If we choose a small selection of genes to label, we may be able to make a plot that is more legible 
+This produces a plot which illegible, since there are too many genes to label without the labels overlapping. If we choose a small selection of genes to label, we may be able to make a plot that is more legible. We can do this with the following code:
+```
+#define vector of genes to label
+genes_to_label = c("IDO1",
+                   "STAT1",
+                   "HCAR3")
+#add a label column to the mast_cell_marker_data data frame
+mast_cell_marker_data = mutate(mast_cell_marker_data, 
+                               label = ifelse(mast_cell_marker_data$gene %in% genes_to_label, mast_cell_marker_data$gene, NA))
+#add labels to the volcano plot
+ggplot(data = mast_cell_marker_data, mapping = aes(x = avg_logFC, y = -1*log(p_val_adj), label = label)) +
+  geom_point() +
+  geom_label()
+```
