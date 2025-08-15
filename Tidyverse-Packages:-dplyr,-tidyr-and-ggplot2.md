@@ -247,7 +247,7 @@ ggplot(myeloid_markers_extra_filters, aes(x = cluster)) +
 
 ## Make Dot Plot of Key Myeloid Cell Markers
 
-If we want to make a plot that isn't a bar plot with ggplot2, there are various other geom functions available in ggplot2 available to make boxplots, violin plots, scatter plots and more. In this example, we will use `geom_point()` to make a dot plot showing the expression levels of multiple genes across the myeloid cell type clusters. While `geom_point()` is usually used with continuous x and y aesthetics to make scatterplot type plots, here we will use it with discrete x and y axis data.
+If we want to make a plot that isn't a bar plot with ggplot2, there are various other geom functions available in ggplot2 to make boxplots, violin plots, scatter plots and more. In this example, we will use `geom_point()` to make a dot plot showing the expression levels of multiple genes across the myeloid cell type clusters. While `geom_point()` is usually used with continuous x and y aesthetics to make scatterplot type plots, here we will use it with discrete x and y axis data.
 ```
 #make list of marker genes
 marker_genes_to_plot = c("CD207",
