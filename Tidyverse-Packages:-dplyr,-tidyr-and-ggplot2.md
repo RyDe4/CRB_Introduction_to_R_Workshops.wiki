@@ -120,7 +120,7 @@ ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
   xlab("Cell Type") +
   ylab("Fraction Cells Expressing KIT") +
   labs(fill = "Cell Type") +
-  ggtitle("Percent Cells in Cluster Expressing KIT")
+  ggtitle("Percent Cells in each Cluster Expressing KIT")
 ```
 
 ## Exercise 1
