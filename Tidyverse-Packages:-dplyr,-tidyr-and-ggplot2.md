@@ -129,6 +129,44 @@ Try modifying the bar plot we just created so that the color of the bars shows t
 
 ## Using Themes to Fine Tune The Visual Appearance of Plots
 
+If we want to fine tune the visual details of our plot, such as the color of the plot background or the positioning of text, we can use themes. We can either use pre-made themes, or we can create custom themes. Pre-made themes have their own function which can be added to our plot as follows:
+
+```
+ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
+  geom_col() +
+  xlab("Cell Type") +
+  ylab("Fraction Cells Expressing KIT") +
+  labs(fill = "Cell Type") +
+  ggtitle("Percent Cells in each Cluster Expressing KIT") +
+  theme_minimal()
+```
+
+The above code changes the theme to the minimal theme. The next code block changes the theme to the bw theme:
+
+```
+ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
+  geom_col() +
+  xlab("Cell Type") +
+  ylab("Fraction Cells Expressing KIT") +
+  labs(fill = "Cell Type") +
+  ggtitle("Percent Cells in each Cluster Expressing KIT") +
+  theme_bw()
+```
+
+If we want to customize specific visual details without using a whole preset theme, we can use the `theme()` function:
+```
+ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
+  geom_col() +
+  xlab("Cell Type") +
+  ylab("Fraction Cells Expressing KIT") +
+  labs(fill = "Cell Type") +
+  ggtitle("Percent Cells in each Cluster Expressing KIT") +
+  theme(plot.title = element_text(hjust = 0.5),
+        axis.text.x = element_text(angle = 45, vjust = 0.5))
+```
+In the above code, we use the theme function to change the justification of the title and the positioning of the x-axis labels.
+
+
 ## Computing New Data Frame Columns with mutate()
 
 Previously, we plotted the percentage of cells in each cluster which expressed KIT. But what if we wanted to plot the difference in the percentage of cells that express KIT in the selected cluster, and the percentage of cells in the entire dataset which express KIT? To do this, we need to create a new column for the `KIT_data` data frame containing the difference between the `in_cluster_expressing` column and the `out_of_cluster_expressing` columns. We can accomplish this with the `mutate()` function:
