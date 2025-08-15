@@ -105,6 +105,7 @@ ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
 
 If we want to change the legend label, we can use the `labs()` function. Since the legend is showing the fill currently, we will set the `fill` argument of `labs()` to be equal to the new legend title:
 ```
+#Change the Legend Labels
 ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
   geom_col() +
   xlab("Cell Type") +
