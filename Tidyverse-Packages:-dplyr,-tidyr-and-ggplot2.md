@@ -127,6 +127,8 @@ ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
 
 Try modifying the bar plot we just created so that the color of the bars shows the average logFC in KIT expression between the selected cluster and other clusters(hint: this value is in the avg_logFC column). Don't forget to change the legend title!
 
+## Using Themes to Fine Tune The Visual Appearance of Plots
+
 ## Computing New Data Frame Columns with mutate()
 
 Previously, we plotted the percentage of cells in each cluster which expressed KIT. But what if we wanted to plot the difference in the percentage of cells that express KIT in the selected cluster, and the percentage of cells in the entire dataset which express KIT? To do this, we need to create a new column for the `KIT_data` data frame containing the difference between the `in_cluster_expressing` column and the `out_of_cluster_expressing` columns. We can accomplish this with the `mutate()` function:
