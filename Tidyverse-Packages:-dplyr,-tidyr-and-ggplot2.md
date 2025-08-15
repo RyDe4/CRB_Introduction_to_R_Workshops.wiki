@@ -112,6 +112,16 @@ ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
   ylab("Fraction Cells Expressing KIT") +
   labs(fill = "Cell Type")
 ```
+If we want to add a title to our plot, we can do this using the `ggtitle()` function:
+```
+#Add a title
+ggplot(KIT_data, aes(x = cluster, y = in_cluster_expressing, fill = cluster)) +
+  geom_col() +
+  xlab("Cell Type") +
+  ylab("Fraction Cells Expressing KIT") +
+  labs(fill = "Cell Type") +
+  ggtitle("Percent Cells in Cluster Expressing KIT")
+```
 
 ## Exercise 1
 
