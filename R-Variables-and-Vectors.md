@@ -45,4 +45,11 @@ favorite_foods[c(2,3)]
 ```
 We use square brackets `[]` after the name of the vector we are subsetting to select elements from the vector. We can either provide a single index, or a vector of indices.  
   
-If a vector's elements have been named, we can also select elements by name. For example, we can do 
+If a vector's elements have been named, we can also select elements by name:
+
+```
+#subset favorite foods by name
+favorite_foods["Naomi"]
+names_to_select = c("Naomi", "Alice")
+favorite_foods[names_to_select]
+```
