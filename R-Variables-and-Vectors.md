@@ -56,5 +56,20 @@ favorite_foods[names_to_select]
 
 ### Subsetting with Logical Tests
 
+We can subset vectors using logical vectors, with TRUE values indicating that the value at that position should be kept in the result, and FALSE indicating that the value at that position shouldn't be kept:
+```
+favorite_foods[c(FALSE, TRUE, FALSE)]
+```
 
+We can generate logical vectors using logical tests. Common logical tests involve testing for equality between two values, testing if one value is greater than or less than another, or testing if a value is present in a vector. In the example below, we test to see which of `names(favorite_foods)` is equal to Naomi:
 
+```
+names(favorite_foods) == "Naomi"
+```
+
+In general the double equal sign `==` is used to test equality, and the single equals sign `=` is used to to assign values to variables.  
+  
+We can test which of `names(favorite_foods)` is equal to "Naomi" to generate a logical vector that can be used to obtain Naomi's favorite food:
+```
+favorite_foods[names(favorite_foods) == "Naomi"]
+```
