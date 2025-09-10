@@ -53,3 +53,8 @@ favorite_foods["Naomi"]
 names_to_select = c("Naomi", "Alice")
 favorite_foods[names_to_select]
 ```
+
+### Subsetting with Logical Tests
+
+
+
