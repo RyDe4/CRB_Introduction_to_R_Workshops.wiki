@@ -29,11 +29,20 @@ favorite_foods = c(mo_favorite_food, naomi_favorite_food, alice_favorite_food)
 To create a vector, we can use a c followed by round brackets `c()`, with the elements of the vector inside the brackets with commas separating them.  
   
 We can name the elements of vectors using the `names()` function:
+
 ```
 names(favorite_foods) = c("Mo", "Naomi", "Alice")
 ```
 
 ### Subsetting Vectors
 
+We can subset vectors based on the position (index) of elements in the vector:
 
-
+```
+#subset favorite_foods by index
+favorite_foods[2]
+favorite_foods[c(2,3)]
+```
+We use square brackets `[]` after the name of the vector we are subsetting to select elements from the vector. We can either provide a single index, or a vector of indices.  
+  
+If a vector's elements have been named, we can also select elements by name. For example, we can do 
