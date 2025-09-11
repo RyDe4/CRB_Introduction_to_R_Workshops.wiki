@@ -70,11 +70,16 @@ mtcars[is_fuel_efficient, ]
 rownames(mtcars)[is_fuel_efficient]
 ```
 
+
+***
+
 ### Exercise 2
 
 Get the names of cars which weigh less than or equal to 2000 pounds. Hint: you can use `?mtcars` to get more information about the columns of the mtcars data frame, and the `<=` symbol to test if  elements of a vector are less than or equal to a value.  
   
-  
+
+***
+
 
 If we want to get data for cars which don't have 6 cylinders, we can use the `!=` operator to test which elements of the `cyl` column are not equal to 8:
 
