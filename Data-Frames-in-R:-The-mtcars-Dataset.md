@@ -52,7 +52,7 @@ We can obtain a logical vector indicating which rows (cars) have fuel economy be
 #get a logical vector indicating which rows (cars) have a better fuel efficiency than 25mpg
 is_fuel_efficient = mtcars$mpg > 25
 ```
-In the above statement, we used the dollar sign syntax to obtain a vector with the mpg for each car. We then used the `>` to test if each element is greater than 25. We could have used the `>=` operator to test for elements greater than or equal to 25. To obtain the data for only the cars which have a fuel efficiency better than 25 mpg, we can use the logical vector we just generated:
+In the above statement, we used the dollar sign syntax to obtain a vector with the mpg for each car. We then used the `>` to test if each element is greater than 25. We could have used the `>=` symbol to test for elements greater than or equal to 25. To obtain the data for only the cars which have a fuel efficiency better than 25 mpg, we can use the logical vector we just generated:
 
 ```
 #get data for cars with fuel efficiency better than 25mpg
@@ -61,6 +61,25 @@ mtcars[is_fuel_efficient, ]
 rownames(mtcars)[is_fuel_efficient]
 ```
 
-## Exercise 1
+### Exercise 1
 
-Get the names of cars which weigh less than or equal to 2000 pounds. Hint: you can use `?mtcars` to get more information about the columns of the mtcars data frame, and the `<=` operator to test if  elements of a vector are less than or equal to a value.
+Get the names of cars which weigh less than or equal to 2000 pounds. Hint: you can use `?mtcars` to get more information about the columns of the mtcars data frame, and the `<=` symbol to test if  elements of a vector are less than or equal to a value.  
+  
+If we want to get data for cars which don't have 6 cylinders, we can use the `!=` operator to test which elements of the `cyl` column are not equal to 8:
+
+```
+#get data for cars which don't have 8 cylinders
+mtcars[mtcars$cyl != 8, ]
+```
+
+We can combine logical tests using logical operators such as `&` (and) and `|` (or). If we want to get data for cars which have fuel efficiency better than 25 mpg or weigh less than 2000 pounds, we can use the following:
+```
+#get data for cars which have fuel economy better than 25 mpg or which have 8 cylinders
+mtcars[mtcars$mpg > 30 | mtcars$cyl == 8, ]
+```
+
+If we want to get cars which have fuel better than 25mpg and which weigh more than 2000 pounds, we can use the following code:
+```
+#get cars which have fuel economy better than 25 mpg and which weigh more than 2000 pounds
+mtcars[mtcars$mpg > 25 & mtcars$wt > 2, ]
+```
