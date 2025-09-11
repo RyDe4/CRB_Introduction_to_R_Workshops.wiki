@@ -54,9 +54,13 @@ names_to_select = c("Naomi", "Alice")
 favorite_foods[names_to_select]
 ```
 
+***
+
 ### Exercise 1
 
 Write a command to get Alice's favorite food.
+
+***
 
 ### Subsetting with Logical Tests
 
@@ -89,6 +93,10 @@ We can use the `length()` function to get the length of a vector in R:
 length(favorite_foods)
 ```
 
+***
+
 ### Exercise 2
 
 Write a command to get the name of the person whose favorite food is chocolate.
+
+***
