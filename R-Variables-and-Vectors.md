@@ -54,6 +54,10 @@ names_to_select = c("Naomi", "Alice")
 favorite_foods[names_to_select]
 ```
 
+### Exercise 1
+
+Write a command to get Alice's favorite food.
+
 ### Subsetting with Logical Tests
 
 We can subset vectors using logical vectors, with TRUE values indicating that the value at that position should be kept in the result, and FALSE indicating that the value at that position shouldn't be kept:
@@ -61,18 +65,21 @@ We can subset vectors using logical vectors, with TRUE values indicating that th
 favorite_foods[c(FALSE, TRUE, FALSE)]
 ```
 
-We can generate logical vectors using logical tests. Common logical tests involve testing for equality between two values, testing if one value is greater than or less than another, or testing if a value is present in a vector. In the example below, we test to see which of `names(favorite_foods)` is equal to Naomi:
+We can generate logical vectors using logical tests. Common logical tests involve testing for equality between two values, testing if one value is greater than or less than another, or testing if a value is present in a vector. In the example below, we test to see which of element(s) of `favorite_foods` are equal to "Pizza":
 
 ```
-names(favorite_foods) == "Naomi"
+favorite_foods == "Pizza"
 ```
 
 In general the double equal sign `==` is used to test equality, and the single equals sign `=` is used to to assign values to variables.  
   
-We can test which of `names(favorite_foods)` is equal to "Naomi" to generate a logical vector that can be used to obtain Naomi's favorite food:
+We can test which of `favorite_foods` is equal to "Pizza" to generate a logical vector that can be used to obtain the name of the person whose favorite food is Pizza:
 ```
-favorite_foods[names(favorite_foods) == "Naomi"]
+#get the name of the person whose favorite food is Pizza
+names(favorite_foods)[favorite_foods == "Pizza"]
 ```
+
+The above command works because `names(favorite_foods)` returns a vector of the names corresponding to each element of favorite foods.
 
 ### Getting the Length of a Vector
 
@@ -81,3 +88,7 @@ We can use the `length()` function to get the length of a vector in R:
 #get the length of the favorite foods vector
 length(favorite_foods)
 ```
+
+### Exercise 2
+
+Write a command to get the name of the person whose favorite food is chocolate.
