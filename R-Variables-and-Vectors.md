@@ -73,3 +73,11 @@ We can test which of `names(favorite_foods)` is equal to "Naomi" to generate a l
 ```
 favorite_foods[names(favorite_foods) == "Naomi"]
 ```
+
+### Getting the Length of a Vector
+
+We can use the `length()` function to get the length of a vector in R:
+```
+#get the length of the favorite foods vector
+length(favorite_foods)
+```
