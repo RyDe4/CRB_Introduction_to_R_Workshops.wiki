@@ -52,4 +52,11 @@ We can obtain a logical vector indicating which rows (cars) have fuel economy be
 #get a logical vector indicating which rows (cars) have a better fuel efficiency than 25mpg
 is_fuel_efficient = mtcars$mpg > 25
 ```
+In the above statement, we used the dollar sign syntax to obtain a vector with the mpg for each car. We then used the `>` to test if each element is greater than 25. To obtain the data for only the cars which have a fuel efficiency better than 25 mpg, we can use the logical vector we just generated:
 
+```
+#get data for cars with fuel efficiency better than 25mpg
+mtcars[is_fuel_efficient, ]
+#get the names of cars with fuel efficiency better than 25mpg 
+rownames(mtcars)[is_fuel_efficient]
+```
