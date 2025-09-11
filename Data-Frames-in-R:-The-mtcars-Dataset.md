@@ -45,3 +45,11 @@ Columns can also be selected by name using a dollar sign syntax as shown below. 
 mtcars$mpg
 ```
 
+## Subsetting Data Frames with Logical Statements
+
+We can obtain a logical vector indicating which rows (cars) have fuel economy better than 25mpg using the following statement:
+```
+#get a logical vector indicating which rows (cars) have a better fuel efficiency than 25mpg
+is_fuel_efficient = mtcars$mpg > 25
+```
+
