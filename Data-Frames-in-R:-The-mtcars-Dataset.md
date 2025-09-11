@@ -2,4 +2,39 @@
 
 The mtcars dataset is a dataset built into R which contains the specifications of 32 cars. This dataset is stored in the `mtcars` data frame, which can be viewed by typing mtcars into the console and pressing enter.  
   
-Data frames are the R equivalent of an excel spreadsheet. They store data in a tabular format, with rows, columns, row names, and column names.
+Data frames are the R equivalent of an excel spreadsheet. They store data in a tabular format, with rows, columns, row names, and column names. In the mtcars data frame, we can see that the rows represent different types of cars and the columns represent attributes of the cars. To get more information about the mtcars dataset, we can type `?mtcars` into the console.
+
+## Subsetting Data Frames
+
+Data frames can be subset by index using the square brackets syntax, just like vectors. However, data frames are 2D rather than 1D, so if we want to select a specific cell we need to need to specify both the row index and the column index. We do this by separating the row index from the column index by a comma within the square brackets `<data.frame>[<row>, <column>]`. The row always comes before the column and the row and column numbering starts at the top left of the data frame.
+
+```
+#get the value of the cell in the 3rd row and 2nd column
+mtcars[3, 2]
+```
+In the above code, we selected the value of a single cell, but we can also select entire rows or columns by leaving the slot for the other dimension blank:
+
+```
+#get the entire 3rd row
+mtcars[3, ]
+#get the entire 2nd column
+mtcars[, 2]
+```
+
+We can also subset the mtcars dataset by row and column names. To find out what the row names and column names are, we can use, the `rownames()` and `colnames()` functions. These functions can also be used to set the row names and column names, similar to how we used the `names()` function to set the names for vectors.
+```
+#get the row names for the mtcars dataset
+rownames(mtcars)
+#get the column names for the mtcars dataset
+colnames(mtcars)
+```
+
+If we want to select a column from the mtcars dataset by name, we can supply the column name in the column slot, instead of a column number. We can also supply a vector of column names to select multiple columns.
+
+```
+#get the mpg column
+mtcars[, "mpg"]
+#get the mpg and the wt column
+mtcars[, c("mpg", "wt")]
+```
+
