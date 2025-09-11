@@ -38,3 +38,10 @@ mtcars[, "mpg"]
 mtcars[, c("mpg", "wt")]
 ```
 
+Columns can also be selected by name using a dollar sign syntax as shown below. This doesn't work for rows.
+
+```
+#select a column using the dollar sign syntax
+mtcars$mpg
+```
+
