@@ -29,6 +29,10 @@ rownames(mtcars)
 colnames(mtcars)
 ```
 
+### Exercise 1
+
+Get the name of the 4th column of the mtcars data frame.    
+
 If we want to select a column from the mtcars dataset by name, we can supply the column name in the column slot, instead of a column number. We can also supply a vector of column names to select multiple columns.
 
 ```
@@ -61,7 +65,7 @@ mtcars[is_fuel_efficient, ]
 rownames(mtcars)[is_fuel_efficient]
 ```
 
-### Exercise 1
+### Exercise 2
 
 Get the names of cars which weigh less than or equal to 2000 pounds. Hint: you can use `?mtcars` to get more information about the columns of the mtcars data frame, and the `<=` symbol to test if  elements of a vector are less than or equal to a value.  
   
