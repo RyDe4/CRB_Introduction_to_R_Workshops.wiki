@@ -7,4 +7,9 @@ The first workshop will aim to cover material from the following pages:
 * [Making Exploratory Plots with our Count Table](https://github.com/RyDe4/CRB_Introduction_to_R_Workshops/wiki/Making-Exploratory-Plots-with-our-Count-Table)  
   
 The second workshop will aim to cover material from the following page:
+* [Tidyverse Packages: dplyr, tidyr, and ggplot2](https://github.com/RyDe4/CRB_Introduction_to_R_Workshops/wiki/Tidyverse-Packages:-dplyr,-tidyr-and-ggplot2)  
+  
+The Review Workshop will aim to cover material from the following pages:  
+* [R Variable and Vectors](https://github.com/RyDe4/CRB_Introduction_to_R_Workshops/wiki/R-Variables-and-Vectors)
+* [Data Frames in R: the mtcars dataset](https://github.com/RyDe4/CRB_Introduction_to_R_Workshops/wiki/Data-Frames-in-R:-The-mtcars-Dataset)
 * [Tidyverse Packages: dplyr, tidyr, and ggplot2](https://github.com/RyDe4/CRB_Introduction_to_R_Workshops/wiki/Tidyverse-Packages:-dplyr,-tidyr-and-ggplot2)
