@@ -81,14 +81,14 @@ Get the names of cars which weigh less than or equal to 2000 pounds. Hint: you c
 ***
 
 
-If we want to get data for cars which don't have 6 cylinders, we can use the `!=` operator to test which elements of the `cyl` column are not equal to 8:
+If we want to get data for cars which don't have 8 cylinders, we can use the `!=` operator to test which elements of the `cyl` column are not equal to 8:
 
 ```
 #get data for cars which don't have 8 cylinders
 mtcars[mtcars$cyl != 8, ]
 ```
 
-We can combine logical tests using logical operators such as `&` (and) and `|` (or). If we want to get data for cars which have fuel efficiency better than 25 mpg or weigh less than 2000 pounds, we can use the following:
+We can combine logical tests using logical operators such as `&` (and) and `|` (or). If we want to get data for cars which have fuel efficiency better than 30 mpg or have 8 cylinders, we can use the following:
 ```
 #get data for cars which have fuel economy better than 25 mpg or which have 8 cylinders
 mtcars[mtcars$mpg > 30 | mtcars$cyl == 8, ]
