@@ -49,14 +49,26 @@ stopifnot(all(donor_3_ctrl_count_data$gene_id == donor_1_spike_il2_count_data$ge
 stopifnot(all(donor_1_spike_il2_count_data$gene_id == donor_2_spike_il2_count_data$gene_id))
 stopifnot(all(donor_2_spike_il2_count_data$gene_id == donor_3_spike_il2_count_data$gene_id))
 
-#create count data frame for the control and spike_il2 samples
-count_table = data.frame("donor_1_ctrl" = donor_1_ctrl_count_data$unstranded,
-                         "donor_1_spike_il2" = donor_1_spike_il2_count_data$unstranded,
-                         "donor_2_ctrl" = donor_2_ctrl_count_data$unstranded,
-                         "donor_2_spike_il2" = donor_2_spike_il2_count_data$unstranded,
-                         "donor_3_ctrl" = donor_3_ctrl_count_data$unstranded,
-                         "donor_3_spike_il2" = donor_3_spike_il2_count_data$unstranded)
-rownames(count_table) <- donor_1_ctrl_count_data$gene_id
+#get a vector of gene ids and unstranded counts for each sample
+gene_ids = donor_1_ctrl_count_data$gene_id 
+donor_1_ctrl_unstranded_counts = donor_1_ctrl_count_data$unstranded
+donor_2_ctrl_unstranded_counts = donor_2_ctrl_count_data$unstranded
+donor_3_ctrl_unstranded_counts = donor_3_ctrl_count_data$unstranded
+donor_1_spike_il2_unstranded_counts = donor_1_spike_il2_count_data$unstranded
+donor_2_spike_il2_unstranded_counts = donor_2_spike_il2_count_data$unstranded
+donor_3_spike_il2_unstranded_counts = donor_3_spike_il2_count_data$unstranded
+
+#make data frame with counts for the control and the spike IL2 samples
+count_table = data.frame("donor_1_ctrl" = donor_1_ctrl_unstranded_counts,
+                         "donor_2_ctrl" = donor_2_ctrl_unstranded_counts,
+                         "donor_3_ctrl" = donor_3_ctrl_unstranded_counts,
+                         "donor_1_spike_il2" = donor_1_spike_il2_unstranded_counts,
+                         "donor_2_spike_il2" = donor_2_spike_il2_unstranded_counts,
+                         "donor_3_spike_il2" = donor_3_spike_il2_unstranded_counts)
+rownames(count_table) = gene_ids
+
+write.csv(count_table,
+          "GSE241843_count_table.csv")
 ```
 ## Code Breakdown Part 1: Reading the Files
 
