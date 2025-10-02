@@ -106,3 +106,32 @@ In our final count table, we want each column to represent the unstranded counts
 Next, we define a new data frame with columns set to be equal to the the value of the unstranded column (which we saved as vectors previously) of the single sample data frame using the `data.frame` function. We then use the `rownames` function to set the row names of the data frame to be equal the `gene_id` column of one of the data frames, which we saved as a vector earlier. Each row will contain the counts for the gene shown in the row names for that row, since we know that input count files contained the same number of genes in the same order.  
   
 Finally, once the final count table has been created, we use the `write.csv` function to save the table as a csv file for later use. The first argument of the `write.csv` function is a data frame which will be saved as a csv file. The second argument is the name or path for the file where the data in the data frame from the first argument will be saved.
+
+# Making the Creation of the Count Table more Automated
+
+```
+#get list of all count files available
+count_file_names = list.files(path = "materials/star_count_files_folder",
+                              pattern = "*ReadsPerGene.out.tab",
+                              full.names = TRUE)
+
+#read in all the files in the count_file_names vector, and store the result in a list
+count_table_list <- lapply(count_file_names, 
+                           read.table, 
+                           skip = 4, 
+                           col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+
+#name the elements of the list by sample name
+count_paths_no_suffix <- gsub("_trimmed_ReadsPerGene.out.tab", "", count_file_names)
+sample_names <- gsub("materials/star_count_files_folder/", "", count_paths_no_suffix)
+names(count_table_list) <- sample_names
+
+#create count data frame for all samples currently available
+count_table = data.frame("D1_PMBC_CTRL" = count_table_list[[1]]$unstranded,
+                         "D1_PMBC_spike_il2" = count_table_list[[2]]$unstranded,
+                         "D2_PMBC_CTRL" = count_table_list[[3]]$unstranded,
+                         "D2_PMBC_spike_il2" = count_table_list[[4]]$unstranded,
+                         "D3_PMBC_CTRL" = count_table_list[[5]]$unstranded,
+                         "D3_PMBC_spike_il2" = count_table_list[[6]]$unstranded)
+rownames(count_table) <- count_table_list[[1]]$gene_id
+```
