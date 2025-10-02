@@ -49,7 +49,7 @@ stopifnot(all(donor_3_ctrl_count_data$gene_id == donor_1_spike_il2_count_data$ge
 stopifnot(all(donor_1_spike_il2_count_data$gene_id == donor_2_spike_il2_count_data$gene_id))
 stopifnot(all(donor_2_spike_il2_count_data$gene_id == donor_3_spike_il2_count_data$gene_id))
 
-#create count data frame for the control samples
+#create count data frame for the control and spike_il2 samples
 count_table = data.frame("donor_1_ctrl" = donor_1_ctrl_count_data$unstranded,
                          "donor_1_spike_il2" = donor_1_spike_il2_count_data$unstranded,
                          "donor_2_ctrl" = donor_2_ctrl_count_data$unstranded,
