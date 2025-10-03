@@ -19,3 +19,11 @@ We will perform this filtering in the 3 steps:
 1. Identify values in our count table with are greater than or equal to 10
 2. Count the total number of values in each row (gene) of the count table which are greater than or equal to 10
 3. Identify which rows (genes) have at least 3 columns (samples) greater than or equal to 10
+
+```
+#identify genes with sufficient counts to analyse
+count_at_least_10 = count_table >= 10
+num_samples_with_enough_counts_each_gene = rowSums(count_at_least_10)
+gene_passes_filter = num_samples_with_enough_counts_each_gene >= 3
+```
+In the first line of code above, we convert the numeric count table into a table of logical (TRUE/FALSE) values indicating which "cells" of the count table contain values greater than or equal to 10, such that `counts_at_least_10` is data frame of the same dimensions as `count_table` but with TRUE in positions where the was a value greater than or equal to 10 in count table and FALSE otherwise.
