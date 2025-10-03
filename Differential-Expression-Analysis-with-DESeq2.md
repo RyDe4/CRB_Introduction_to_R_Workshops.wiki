@@ -3,3 +3,14 @@ Differential expression analysis is the identification of genes whose expression
 library("DESeq2")
 library("AnnotationDbi")
 ```
+Once we have loaded the necessary packages, we can read in count data using the `read.csv()` function. To see how we created the count table from the count files for individual samples, see [Making a Count Table](https://github.com/RyDe4/CRB_Introduction_to_R_Workshops/wiki/Making-a-Count-Table).
+```
+#read in count table
+count_table = read.csv("materials/GSE241843_count_table.csv",
+                       row.names = 1)
+```
+The `read.csv()` function takes as input the path to a csv (comma separated values) file and returns(outputs) a data frame containing the data found in the csv file. Other arguments aside from the path to a csv file can be specified in order to change how `read.csv()` converts the data in the csv file into a data frame. In this example, we use the `row.names` argument to tell the function that we want the first column of the csv file to be interpreted as row names. To see all arguments available for the `read.csv()` function, use `?read.csv`.  
+  
+### Filtering the Data
+
+When performing differential expression analysis, we don't want to include genes with very few counts in our analysis as data for these genes is noisier and may produce more unreliable results. To filter out low count genes, we will remove genes that don't have at least a certain amount of counts in a certain number of samples. The number of samples that we will require meet a minimum count threshold for each gene is equal to the number of samples in the smallest experimental group we are analyzing. This way, we allow genes with moderate levels of expression in one group but 0 expression in another group to be kept. For the dataset we are analyzing, we will require that genes have at least 10 counts in at least 3 samples (there are 3 samples per group in this dataset).
