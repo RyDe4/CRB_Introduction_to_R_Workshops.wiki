@@ -43,3 +43,13 @@ metadata = data.frame("condition" = c("ctrl", "ctrl", "ctrl",
                                   "donor_1", "donor_2", "donor_3"))
 rownames(metadata) = colnames(count_table)
 ```
+When defining the metadata data frame, it is very important to ensure that the each row of the metadata frame matches the corresponding column of the count table data frame. For example, the 2nd row of the count data frame must have metadata for the 2nd column of the count table data frame.  
+  
+Once we have created our metadata data frame(or read it from a file), we can create our DESeqDataSet object. To do this we will use the `DESeqDataSetFromMatrix()` function. The three main inputs for this function are the count table, a metadata data frame, and a design formula. The design formula is used to tell DESeq2 which columns from the metadata table should be used as variables in DESeq2's general linear model(GLM).
+```
+#create DESeqDataSet Object
+DE_dataset = DESeqDataSetFromMatrix(countData = count_table,
+                                    colData = metadata,
+                                    design = ~ 0 + condition)
+```
+The `countData` argument is where the count table is specified, the `colData` argument is where the metadata data frame is specified, and the `design` argument is where the design formula which controls the variables which will be included in DESeq2's design formula is specified.
