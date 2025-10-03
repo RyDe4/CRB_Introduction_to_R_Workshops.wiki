@@ -13,4 +13,9 @@ The `read.csv()` function takes as input the path to a csv (comma separated valu
   
 ### Filtering the Data
 
-When performing differential expression analysis, we don't want to include genes with very few counts in our analysis as data for these genes is noisier and may produce more unreliable results. To filter out low count genes, we will remove genes that don't have at least a certain amount of counts in a certain number of samples. The number of samples that we will require meet a minimum count threshold for each gene is equal to the number of samples in the smallest experimental group we are analyzing. This way, we allow genes with moderate levels of expression in one group but 0 expression in another group to be kept. For the dataset we are analyzing, we will require that genes have at least 10 counts in at least 3 samples (there are 3 samples per group in this dataset).
+When performing differential expression analysis, we don't want to include genes with very few counts in our analysis as data for these genes is noisier and may produce more unreliable results. To filter out low count genes, we will remove genes that don't have at least a certain amount of counts in a certain number of samples. The number of samples that we will require meet a minimum count threshold for each gene is equal to the number of samples in the smallest experimental group we are analyzing. This way, we allow genes with moderate levels of expression in one group but 0 expression in another group to be kept. For the dataset we are analyzing, we will require that genes have at least 10 counts in at least 3 samples (there are 3 samples per group in this dataset).  
+  
+We will perform this filtering in the 3 steps:
+1. Identify values in our count table with are greater than or equal to 10
+2. Count the total number of values in each row (gene) of the count table which are greater than or equal to 10
+3. Identify which rows (genes) have at least 3 columns (samples) greater than or equal to 10
