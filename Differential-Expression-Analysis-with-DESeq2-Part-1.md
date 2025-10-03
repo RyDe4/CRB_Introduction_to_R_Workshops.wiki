@@ -50,6 +50,8 @@ Once we have created our metadata data frame(or read it from a file), we can cre
 #create DESeqDataSet Object
 DE_dataset = DESeqDataSetFromMatrix(countData = count_table,
                                     colData = metadata,
-                                    design = ~ 0 + condition)
+                                    design = ~ condition)
 ```
-The `countData` argument is where the count table is specified, the `colData` argument is where the metadata data frame is specified, and the `design` argument is where the design formula which controls the variables which will be included in DESeq2's design formula is specified.
+The `countData` argument is where the count table is specified, the `colData` argument is where the metadata data frame is specified, and the `design` argument is where the design formula which controls the variables which will be included in DESeq2's design formula is specified.  
+  
+When specifying a model/design formula in R, we always start with a `~`, which tells R that what follows is a formula. We can then specify the names of variables which will be included in the model. When specifying variable names with the `DESeqDataSetFromMatrix()` function, all variable names must be column names in the metadata data frame. In this case, we are using `condition` as a variable, and we place the `0 +` before `condition` to indicate that we are using a model without an intercept. The paper [A guide to creating design matrices for gene expression experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC7873980/) provides more background on the consequences of including an intercept in your model or not. In the case that you only have 
