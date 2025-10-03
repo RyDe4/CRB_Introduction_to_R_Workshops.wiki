@@ -26,4 +26,7 @@ count_at_least_10 = count_table >= 10
 num_samples_with_enough_counts_each_gene = rowSums(count_at_least_10)
 gene_passes_filter = num_samples_with_enough_counts_each_gene >= 3
 ```
-In the first line of code above, we convert the numeric count table into a table of logical (TRUE/FALSE) values indicating which "cells" of the count table contain values greater than or equal to 10, such that `counts_at_least_10` is data frame of the same dimensions as `count_table` but with TRUE in positions where the was a value greater than or equal to 10 in count table and FALSE otherwise.
+In the first line of code above, we convert the numeric count table into a table of logical (TRUE/FALSE) values indicating which "cells" of the count table contain values greater than or equal to 10, such that `counts_at_least_10` is data frame of the same dimensions as `count_table` but with TRUE in positions where the was a value greater than or equal to 10 in count table and FALSE otherwise.  
+  
+We then use the `rowSums()` function to get the total number of TRUE values (counts greater than or equal to 10) for each row (gene). The the `rowSums()` function returns the total number of TRUE values in each row of a logical values, or the sum of all numeric values in each row of numeric values. 
+  
