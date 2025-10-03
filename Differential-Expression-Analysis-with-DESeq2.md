@@ -31,4 +31,15 @@ In the first line of code above, we convert the numeric count table into a table
 We then use the `rowSums()` function to get the total number of TRUE values (counts greater than or equal to 10) for each row (gene). The the `rowSums()` function returns the total number of TRUE values in each row of a logical values, or the sum of all numeric values in each row of numeric values. The result of this step is a vector with a length equal to the total number of rows in the count table, with values indicating the total number of samples in each row(gene) with at least 10 counts.  
   
 Once we have obtained a vector with the total number of samples for each row/gene with at least 10 counts, we can convert this to a logical vector indicating which rows pass our filter by testing for values which are greater than or equal to 3, indicating that there are at least 3 samples with at least 10 counts for the row corresponding to each position in the vector.
-  
+ 
+## Setting up the Metadata and Making a DESeqDataSet Object
+
+Before performing differential expression analysis with DESeq2, we first need to create a DESeqDataSet object. This object will be the main input for DESeq2. The DESeqDataSet object will store our count data, as well as metadata about our experiment and information about the general linear model we want to fit with DESeq2. Before we create this object, we first need to create a metadata data frame to map the columns of our count table to experimental conditions and other properties:
+```
+#define metadata
+metadata = data.frame("condition" = c("ctrl", "ctrl", "ctrl",
+                                      "spike_il2", "spike_il2", "spike_il2"),
+                      "donor" = c("donor_1", "donor_2", "donor_3",
+                                  "donor_1", "donor_2", "donor_3"))
+rownames(metadata) = colnames(count_table)
+```
