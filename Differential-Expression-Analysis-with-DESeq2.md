@@ -28,5 +28,7 @@ gene_passes_filter = num_samples_with_enough_counts_each_gene >= 3
 ```
 In the first line of code above, we convert the numeric count table into a table of logical (TRUE/FALSE) values indicating which "cells" of the count table contain values greater than or equal to 10, such that `counts_at_least_10` is data frame of the same dimensions as `count_table` but with TRUE in positions where the was a value greater than or equal to 10 in count table and FALSE otherwise.  
   
-We then use the `rowSums()` function to get the total number of TRUE values (counts greater than or equal to 10) for each row (gene). The the `rowSums()` function returns the total number of TRUE values in each row of a logical values, or the sum of all numeric values in each row of numeric values. 
+We then use the `rowSums()` function to get the total number of TRUE values (counts greater than or equal to 10) for each row (gene). The the `rowSums()` function returns the total number of TRUE values in each row of a logical values, or the sum of all numeric values in each row of numeric values. The result of this step is a vector with a length equal to the total number of rows in the count table, with values indicating the total number of samples in each row(gene) with at least 10 counts.  
+  
+Once we have obtained a vector with the total number of samples for each row/gene with at least 10 counts, we can convert this to a logical vector indicating which rows pass our filter by testing for values which are greater than or equal to 3, indicating that there are at least 3 samples with at least 10 counts for the row corresponding to each position in the vector.
   
