@@ -60,4 +60,15 @@ When specifying a model/design formula in R, we always start with a `~`, which t
 
 Principal Component Analysis(PCA) transforms data with a large number of dimensions into a smaller number of dimensions which capture the majority of the variation in the data, so that the data can be visualized on a scatterplot. PCA plots are useful to us since they allow us to visualize the variability between samples, and identify the main factors contributing to this variability. If we wanted to visualize our samples on a scatter plot without PCA, we would have to choose two genes to put on each axis. With PCA, we instead visualize principal components on each axis, which aggregate information from the most variable genes in the dataset.  
   
-DESeq2 provides the function `plotPCA()` to create PCA plots easily. However before using this function, we must first transform our count data so that the variance of genes with high levels of expression is substaintially different than the variance of genes with low levels of expression.
+DESeq2 provides the function `plotPCA()` to create PCA plots easily. However before using this function, we must first transform our count data so that the variance of genes with high levels of expression is substantially different than the variance of genes with low levels of expression. We do this using the `varianceStabilizingTransformation()` function:
+```
+vst = varianceStabilizingTransformation(DE_dataset)
+```
+Once we have applied the variance stabilizing transformation, we can make PCA plots:
+```
+plotPCA(vst)
+```
+The resulting plot will show the values of the 1st and 2nd principal components for each sample, with points colored by condition. We can also color points by donor by changing the `intgroup` argument:
+```
+plotPCA(vst, intgroup = "donor")
+```
