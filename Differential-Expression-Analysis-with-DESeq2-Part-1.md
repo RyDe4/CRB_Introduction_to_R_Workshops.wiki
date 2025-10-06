@@ -43,20 +43,35 @@ metadata = data.frame("condition" = c("ctrl", "ctrl", "ctrl",
                                       "spike_il2", "spike_il2", "spike_il2"),
                       "donor" = c("donor_1", "donor_2", "donor_3",
                                   "donor_1", "donor_2", "donor_3"))
-rownames(metadata) = colnames(count_table)
+rownames(metadata) = colnames(count_table_filtered)
 ```
 When defining the metadata data frame, it is very important to ensure that the each row of the metadata frame matches the corresponding column of the count table data frame. For example, the 2nd row of the count data frame must have metadata for the 2nd column of the count table data frame.  
   
 Once we have created our metadata data frame(or read it from a file), we can create our DESeqDataSet object. To do this we will use the `DESeqDataSetFromMatrix()` function. The three main inputs for this function are the count table, a metadata data frame, and a design formula. The design formula is used to tell DESeq2 which columns from the metadata table should be used as variables in DESeq2's general linear model(GLM).
 ```
 #create DESeqDataSet Object
-DE_dataset = DESeqDataSetFromMatrix(countData = count_table,
+DE_dataset = DESeqDataSetFromMatrix(countData = count_table_filtered,
                                     colData = metadata,
                                     design = ~ condition)
 ```
 The `countData` argument is where the count table is specified, the `colData` argument is where the metadata data frame is specified, and the `design` argument is where the design formula which controls the variables which will be included in DESeq2's design formula is specified.  
   
 When specifying a model/design formula in R, we always start with a `~`, which tells R that what follows is a formula. We can then specify the names of variables which will be included in the model. When specifying variable names with the `DESeqDataSetFromMatrix()` function, all variable names must be column names in the metadata data frame. In this case, we are using `condition` as the only variable in our model for simplicity, although in many cases it may be a good idea to include potential confounding variables such as donor in the formula as well. The paper [A guide to creating design matrices for gene expression experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC7873980/) provides a detailed explanation of how design formulas work in R.
+
+## Factors in R
+
+When creating the `DESeqDataSet` object you may have noticed the warning:
+
+```
+Warning message:
+In DESeqDataSet(se, design = design, ignoreRank) :
+  some variables in design formula are characters, converting to factors
+```
+This warning informs us that DESeq2 is assuming that `condition` is a discrete/categorical variable, which R refers to as a factor. DESeq2, as well as most statistical functions in R, assume that any character vector or character column in a data frame is meant to be a categorical variable, and that any numeric vector or data frame column is a continuous variable. We can explicitly specify that something is a categorical variable using the `factor()` function to turn it into a factor. The following code will turn the `condition` column of the `metadata` data frame into a factor:
+```
+metadata$condition = factor(metadata$condition)
+```
+If we try to create the `DESeqDataSet` object again after specifying that `condition` is a factor, we will no longer see the warning.
 
 ## Making PCA Plots
 
