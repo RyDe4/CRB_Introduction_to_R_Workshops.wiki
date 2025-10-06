@@ -15,7 +15,7 @@ The `read.csv()` function takes as input the path to a csv (comma separated valu
 
 When performing differential expression analysis, we don't want to include genes with very few counts in our analysis as data for these genes is noisier and may produce more unreliable results. To filter out low count genes, we will remove genes that don't have at least a certain amount of counts in a certain number of samples. The number of samples that we will require meet a minimum count threshold for each gene is equal to the number of samples in the smallest experimental group we are analyzing. This way, we allow genes with moderate levels of expression in one group but 0 expression in another group to be kept. For the dataset we are analyzing, we will require that genes have at least 10 counts in at least 3 samples (there are 3 samples per group in this dataset).  
   
-We will perform this filtering in the 3 steps:
+We will perform this filtering in the 4 steps:
 1. Identify values in our count table with are greater than or equal to 10
 2. Count the total number of values in each row (gene) of the count table which are greater than or equal to 10
 3. Identify which rows (genes) have at least 3 columns (samples) greater than or equal to 10
@@ -32,7 +32,7 @@ In the first line of code above, we convert the numeric count table into a table
   
 We then use the `rowSums()` function to get the total number of TRUE values (counts greater than or equal to 10) for each row (gene). The the `rowSums()` function returns the total number of TRUE values in each row of a logical values, or the sum of all numeric values in each row of numeric values. The result of this step is a vector with a length equal to the total number of rows in the count table, with values indicating the total number of samples in each row(gene) with at least 10 counts.  
   
-Once we have obtained a vector with the total number of samples for each row/gene with at least 10 counts, we can convert this to a logical vector indicating which rows pass our filter by testing for values which are greater than or equal to 3, indicating that there are at least 3 samples with at least 10 counts for the row corresponding to each position in the vector.
+Once we have obtained a vector with the total number of samples for each row/gene with at least 10 counts, we can convert this to a logical vector indicating which rows pass our filter by testing for values which are greater than or equal to 3, indicating that there are at least 3 samples with at least 10 counts for the row corresponding to each position in the vector. We then subset the count table using this vector to get only rows that satisfy the condition.
  
 ## Setting up the Metadata and Making a DESeqDataSet Object
 
