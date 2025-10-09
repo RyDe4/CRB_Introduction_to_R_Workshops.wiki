@@ -29,5 +29,6 @@ Based on the output of this function, we want to get the result for the "conditi
 condition_results = results(DE_dataset, name = "condition_spike_il2_vs_ctrl")
 ```
 
-## Mapping the the Ensembl gene ids to Gene Symbols
+## Mapping the the Ensembl gene ids to Gene Names/Symbols
 
+The results table that DESeq2 gives us uses ensembl gene ids as gene identifiers, since this is what was used in the count table that we used when creating the DESeqDataSet object. To convert the ensembl gene ids into gene names, we must use the `biomaRt` R package.
