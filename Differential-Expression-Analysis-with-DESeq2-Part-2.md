@@ -1,3 +1,5 @@
+## Performing Differential Analysis and Extracting the Results
+
 ```
 #create DESeqDataSet Object
 DE_dataset = DESeqDataSetFromMatrix(countData = count_table_filtered,
@@ -26,3 +28,6 @@ Based on the output of this function, we want to get the result for the "conditi
 #get the results for the spike protein + IL2 vs control comparison
 condition_results = results(DE_dataset, name = "condition_spike_il2_vs_ctrl")
 ```
+
+## Mapping the the Ensembl gene ids to Gene Symbols
+
