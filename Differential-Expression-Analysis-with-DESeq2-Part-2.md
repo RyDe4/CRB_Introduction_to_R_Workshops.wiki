@@ -14,4 +14,10 @@ Internally, this function performs differential expression analysis in three ste
 2. Estimates the dispersion parameter using the `estimateDispersions()` function.
 3. Fit the GLM and perform statistical tests using `nbinomWaldTest()` or `nbinomLRT()`
 
-See the slides for more information on the Normalization method performed in step 1. 
+See the slides for more information on the Normalization method performed in step 1.  
+  
+To extract the results of the differential expression analysis we performed, we must tell DESeq2 which coefficient/comparison in the GLM we are interested in the significance of. We can get the names DESeq2 uses to refer to different coefficients using the `resultsNames()` function:
+```
+#get result names
+resultsNames(DE_dataset)
+```
