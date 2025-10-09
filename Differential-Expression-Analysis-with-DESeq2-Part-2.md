@@ -31,4 +31,6 @@ condition_results = results(DE_dataset, name = "condition_spike_il2_vs_ctrl")
 
 ## Mapping the the Ensembl gene ids to Gene Names/Symbols
 
-The results table that DESeq2 gives us uses ensembl gene ids as gene identifiers, since this is what was used in the count table that we used when creating the DESeqDataSet object. To convert the ensembl gene ids into gene names, we can use the `biomaRt` R package. The biomaRt R package allows us to connect to the ensembl gene annotation database and download the data in data frames in R.
+The results table that DESeq2 gives us uses ensembl gene ids as gene identifiers, since this is what was used in the count table that we used when creating the DESeqDataSet object. To convert the ensembl gene ids into gene names, we can use the `biomaRt` R package. The biomaRt R package allows us to connect to the ensembl gene annotation database and download the data in data frames in R. In order to convert our ensembl gene ids to gene names, we will use biomaRt to create a data frame containing the ensembl ids as well as the gene names/symbols and use this table to map ensembl ids to gene names.
+  
+The first step of getting
