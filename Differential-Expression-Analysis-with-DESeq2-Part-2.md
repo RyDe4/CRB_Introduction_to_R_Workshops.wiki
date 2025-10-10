@@ -27,7 +27,7 @@ Based on the output of this function, we want to get the result for the "conditi
 ```
 #get the results for the spike protein + IL2 vs control comparison
 condition_results = results(DE_dataset, 
-                            name = "condition_spike_il2_vs_ctrl",
+                            contrast = c("condition","spike_il2", "ctrl"),
                             independentFiltering = FALSE)
 ```
 
@@ -43,4 +43,9 @@ ensembl_114 = useEnsembl(biomart = "genes",
 ```
 We specify that we want to use data from ensembl version 114 since our count data was generated using annotation from Gencode v48/Ensembl 114.  
   
-Next, we retrieve specific entries
+Next, we retrieve specific attributes from the database and put these attributes in a data frame: 
+```
+gene_id_table = getBM(mart = ensembl_114,
+                      attributes = c("ensembl_gene_id", "hgnc_symbol"))
+```
+Here, we are getting the `ensembl_gene_id` and `hgnc_symbol` attributes from the database. The `hgnc_symbol` attribute cooresponds to the human gene name/symbol, so for other species the attribute for the gene name will be different, often it is `external_gene_name` or `mgi_symbol` for mice.
