@@ -48,4 +48,10 @@ Next, we retrieve specific attributes from the database and put these attributes
 gene_id_table = getBM(mart = ensembl_114,
                       attributes = c("ensembl_gene_id", "hgnc_symbol"))
 ```
-Here, we are getting the `ensembl_gene_id` and `hgnc_symbol` attributes from the database. The `hgnc_symbol` attribute cooresponds to the human gene name/symbol, so for other species the attribute for the gene name will be different, often it is `external_gene_name` or `mgi_symbol` for mice.
+Here, we are getting the `ensembl_gene_id` and `hgnc_symbol` attributes from the database. The `hgnc_symbol` attribute cooresponds to the human gene name/symbol, so for other species the attribute for the gene name will be different, often it is `external_gene_name` or `mgi_symbol` for mice.  
+  
+Before we attempt to map the gene names from the data frame we got from biomaRt to the gene ids in our results table, we must make sure that the gene ids are in the exact same format. The gene ids in our results table currently have ENSG followed by 11 digits, then a dot and number, whereas the gene ids we got from biomaRt don't have the dot and number at the end. The dot and number represent the version of the gene model for that gene. The code below will remove the gene version number from the ensembl ids in the DESeq2 results:
+```
+#remove gene version from ensembl id in results table
+rownames(condition_results) = gsub("\\.[0-9]{1,3}", "", rownames(condition_results))
+```
