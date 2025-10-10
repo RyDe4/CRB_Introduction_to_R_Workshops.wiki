@@ -55,4 +55,6 @@ Before we attempt to map the gene names from the data frame we got from biomaRt 
 #remove gene version from ensembl id in results table
 rownames(condition_results) = gsub("\\.[0-9]{1,3}", "", rownames(condition_results))
 ```
-In the code above, we use the `gsub()` function to replace portions of the the gene ids strings in the results table (the rownames) which match a certain pattern with the empty string (""). To learn more about pattern matching and regular expressions, see [Regex 101](https://www.regular-expressions.info/tutorial.html).
+In the code above, we use the `gsub()` function to replace portions of the the gene ids strings in the results table (the rownames) which match a certain pattern with the empty string (""). To learn more about pattern matching and regular expressions, see [Regex 101](https://www.regular-expressions.info/tutorial.html) and `?gsub`.  
+  
+After getting a data frame mapping ensembl ids to gene names from biomaRt and reformatting the ensembl ids in our results table, we can use the `merge()` function to add information on the 
