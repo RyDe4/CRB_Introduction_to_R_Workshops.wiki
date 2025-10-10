@@ -57,4 +57,8 @@ rownames(condition_results) = gsub("\\.[0-9]{1,3}", "", rownames(condition_resul
 ```
 In the code above, we use the `gsub()` function to replace portions of the the gene ids strings in the results table (the rownames) which match a certain pattern with the empty string (""). To learn more about pattern matching and regular expressions, see [Regex 101](https://www.regular-expressions.info/tutorial.html) and `?gsub`.  
   
-After getting a data frame mapping ensembl ids to gene names from biomaRt and reformatting the ensembl ids in our results table, we can use the `merge()` function to add information on the 
+After getting a data frame mapping ensembl ids to gene names from biomaRt and reformatting the ensembl ids in our results table, we can use the `merge()` function to add the gene names to our results table:
+```
+#add HGNC symbol to our results table
+condition_results_with_names = merge(gene_id_table, as.data.frame(condition_results), all.y = TRUE, by.x = "ensembl_gene_id", by.y = "row.names")
+```
