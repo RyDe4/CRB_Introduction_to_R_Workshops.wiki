@@ -26,7 +26,9 @@ resultsNames(DE_dataset)
 Based on the output of this function, we want to get the result for the "condition_spike_il2_vs_ctrl". We can use the `results()` function to extract the results for this comparison:
 ```
 #get the results for the spike protein + IL2 vs control comparison
-condition_results = results(DE_dataset, name = "condition_spike_il2_vs_ctrl")
+condition_results = results(DE_dataset, 
+                            name = "condition_spike_il2_vs_ctrl",
+                            independentFiltering = FALSE)
 ```
 
 ## Mapping the the Ensembl gene ids to Gene Names/Symbols
