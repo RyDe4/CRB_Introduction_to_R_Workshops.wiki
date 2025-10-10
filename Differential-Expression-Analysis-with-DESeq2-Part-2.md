@@ -18,12 +18,7 @@ Internally, this function performs differential expression analysis in three ste
 
 See the slides for more information on the Normalization method performed in step 1.  
   
-To extract the results of the differential expression analysis we performed, we must tell DESeq2 which coefficient/comparison in the GLM we are interested in the significance of. We can get the names DESeq2 uses to refer to different coefficients using the `resultsNames()` function:
-```
-#get result names
-resultsNames(DE_dataset)
-```
-Based on the output of this function, we want to get the result for the "condition_spike_il2_vs_ctrl". We can use the `results()` function to extract the results for this comparison:
+We can use the `results()` function to extract the results of the differential expression analysis from the DESeqDataSet object after using the `DESeq()` function. We can use the contrast argument to specify which term from our design formula we want the results for(condition or donor) in this case, as well as the direction of the comparison.
 ```
 #get the results for the spike protein + IL2 vs control comparison
 condition_results = results(DE_dataset, 
