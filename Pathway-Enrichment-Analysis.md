@@ -36,6 +36,18 @@ logFCs_ranked = condition_results_logFC_sorted$log2FoldChange
 #add the gene ids as names for the logFCs_ranked vector
 names(logFCs_ranked) = condition_results_logFC_sorted$ensembl_gene_id
 ```
+We can load pathways to use with `fgsea` using the `msigdbr` package:
+```
+#get reactome pathways with msigdbr
+msigdbr_collections()
+pathways_reactome_table <- msigdbr(db_species = "HS", collection = "C2", subcollection = "CP:REACTOME")
+pathways_reactome <- split(as.character(pathways_reactome_table$ensembl_gene), pathways_reactome_table$gs_name)
+```
+Once we have our ranked list and pathways, we can run fgsea:
+```
+#run fgsea
+fgsea_res = fgsea(pathways = pathways_reactome_table, stats = logFCs_ranked)
+```
 
 ### Alternative Ranking Methods
 
