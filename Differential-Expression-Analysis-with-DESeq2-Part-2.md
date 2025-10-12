@@ -32,6 +32,7 @@ The results table that DESeq2 gives us uses ensembl gene ids as gene identifiers
   
 The first step of getting a data frame with ensembl gene ids and gene names is to connect to an ensembl database using the `useEnsembl()` function:
 ```
+#connect to ensembl specifying v114 (gencode v48) annotation
 ensembl_114 = useEnsembl(biomart = "genes", 
                          dataset = "hsapiens_gene_ensembl",
                          version = 114)
@@ -40,8 +41,11 @@ We specify that we want to use data from ensembl version 114 since our count dat
   
 Next, we retrieve specific attributes from the database and put these attributes in a data frame: 
 ```
+#get a data frame mapping ensembl gene ids to HGNC symbols (gene names)
 gene_id_table = getBM(mart = ensembl_114,
                       attributes = c("ensembl_gene_id", "hgnc_symbol"))
+#remove duplicates for very rare cases an ensembl id maps to multiple symbols
+gene_id_table = gene_id_table[!duplicated(gene_id_table$ensembl_gene_id), ]
 ```
 Here, we are getting the `ensembl_gene_id` and `hgnc_symbol` attributes from the database. The `hgnc_symbol` attribute cooresponds to the human gene name/symbol, so for other species the attribute for the gene name will be different, often it is `external_gene_name` or `mgi_symbol` for mice.  
   
