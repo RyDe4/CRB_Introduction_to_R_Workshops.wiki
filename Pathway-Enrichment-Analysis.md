@@ -7,3 +7,5 @@ While differential expression analysis identifies what genes change between cond
 
 In the first method the hypergeometric test is often used to evaluate which genes are enriched in a list of significant genes compared to all genes expressed in the sample. Often, the to lists of significant genes are assembled, one for upregulated and one for downregulated genes. For this approach, it is important to use the set of all **expressed** genes as the population of all genes(sometimes called the background), not every known gene. If every known gene is used as the background, pathways related to the cell type the experiment was performed in will often falsely appear to be enriched.  
   
+In the second method, genes are ordered by some criteria such as logFC, so that gene with a large positive logFC will appear at the top of the ordered list, and genes with a large negative logFC will appear at the bottom of the list.
+  
