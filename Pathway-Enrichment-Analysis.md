@@ -46,7 +46,7 @@ pathways_reactome <- split(as.character(pathways_reactome_table$ensembl_gene), p
 Once we have our ranked list and pathways, we can run fgsea:
 ```
 #run fgsea
-fgsea_res = fgsea(pathways = pathways_reactome_table, stats = logFCs_ranked)
+fgsea_res = fgsea(pathways = pathways_reactome, stats = logFCs_ranked)
 ```
 
 ### Alternative Ranking Methods
