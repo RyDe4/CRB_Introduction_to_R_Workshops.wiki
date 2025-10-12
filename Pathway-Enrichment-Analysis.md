@@ -11,5 +11,21 @@ In the second method, genes are ordered by some criteria such as logFC, so that 
 
 ## Pathway Data Sources
 
-In order to get a set of pathways to test for enrichment, we can can use one of the many publicly available pathway/gene set databases. Popular databases include GO, KEGG, Reactome, and others. The [MSigDB](https://www.gsea-msigdb.org/gsea/msigdb) database contains an aggregation of pathway data from many sources and data from this database can be downloaded in [GMT format](https://docs.gsea-msigdb.org/#GSEA/Data_Formats/#gmt-gene-matrix-transposed-file-format-gmt).
+In order to get a set of pathways to test for enrichment, we can can use one of the many publicly available pathway/gene set databases. Popular databases include GO, KEGG, Reactome, and others. The [MSigDB](https://www.gsea-msigdb.org/gsea/msigdb) database contains an aggregation of pathway data from many sources and data from this database can be downloaded in [GMT format](https://docs.gsea-msigdb.org/#GSEA/Data_Formats/#gmt-gene-matrix-transposed-file-format-gmt). The `msigdbr` R package can also be used to interact with this database.
+
+## Running Threshold based Pathway Enrichment Analysis
+
+Pathway enrichment analysis can be done in R, however it is easiest to perform pathway enrichment analysis using web browser based tools such as [gprofiler2](https://biit.cs.ut.ee/gprofiler/gost). This website allows us to perform a thresholded enrichment analysis using pathways from multiple databases. Prior to using this web tool, we will need to create our lists of enriched genes, as well as our list of background genes. We can get ensembl ids of up and down regulated genes with the following code: 
+```
+#get only gene ids for genes upregulated in the spike protein + IL-2 treated condition
+upregulated_gene_ids = condition_results_with_names$ensembl_gene_id[condition_results_with_names$padj < 0.05 & condition_results_with_names$log2FoldChange > 0]
+#get only genes ids for genes downregulated in the spike protein + IL-2 treated condition
+downregulated_gene_ids = condition_results_with_names$ensembl_gene_id[condition_results_with_names$padj < 0.05 & condition_results_with_names$log2FoldChange < 0]
+```
+
+Once the lists of upregulated and downregulated genes have been obtained, as well as the background list(all genes passing filtering), we can paste the lists into the web tool and run our enrichment analysis. `gprofiler2` is also available as an R package if you prefer to run the analysis within R.
+
+## Running Rank Based Enrichment Analysis
+
+
   
