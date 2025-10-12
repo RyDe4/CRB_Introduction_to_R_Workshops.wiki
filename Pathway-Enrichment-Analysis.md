@@ -36,4 +36,7 @@ logFCs_ranked = condition_results_logFC_sorted$log2FoldChange
 #add the gene ids as names for the logFCs_ranked vector
 names(logFCs_ranked) = condition_results_logFC_sorted$ensembl_gene_id
 ```
-  
+
+### Alternative Ranking Methods
+
+Ranking genes by logFC does not account for the variability of the expression data for each gene, and in some cases a gene may have a large logFC just because a single sample has an unusually high or low count. Alternative ranking methods exist which are implemented in the `lfcShrink()` function in DESeq2 which attempt to provide a less noisy estimation of logFC.
