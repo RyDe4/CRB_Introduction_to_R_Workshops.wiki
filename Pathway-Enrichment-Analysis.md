@@ -27,5 +27,8 @@ Once the lists of upregulated and downregulated genes have been obtained, as wel
 
 ## Running Rank Based Enrichment Analysis
 
-The most popular tool for running rank based pathway enrichment analysis is GSEA/fgsea. GSEA is available as a [desktop application](https://www.gsea-msigdb.org/gsea/index.jsp), and a similar method can be found in the R package `fgsea`.
+The most popular tool for running rank based pathway enrichment analysis is GSEA/fgsea. GSEA is available as a [desktop application](https://www.gsea-msigdb.org/gsea/index.jsp), and a similar method can be found in the R package `fgsea`. For this workshop, we will show an example of how to use `fgsea`. Before running `fgsea`, we must create an ordered vector of logFCs (or some other ranking metric), with the names of the vector elements cooresponding to gene names or ids:
+```
+
+```
   
