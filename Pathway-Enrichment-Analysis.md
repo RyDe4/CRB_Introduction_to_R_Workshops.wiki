@@ -1,6 +1,6 @@
 ## What is Pathway Enrichment Analysis:
 
-While differential expression analysis identifies what genes change between conditions in our RNA-seq experiment, we may also be interested in what cellular processes and pathways are up or down regulated between conditions on the pathway level. There are two commonly used approaches for evaluating this:
+While differential expression analysis identifies what genes change between conditions in our RNA-seq experiment, we may also be interested in what cellular processes and pathways (sometimes called gene sets) are up or down regulated between conditions on the pathway level. There are two commonly used approaches for evaluating this:
 
 1. Check which pathways are enriched among genes which meet some significance or logFC threshold.
 2. Rank the genes based on some criteria such as logFC and identify any pathways which are significantly enriched at the top or bottom of the list.
@@ -8,4 +8,8 @@ While differential expression analysis identifies what genes change between cond
 In the first method the hypergeometric test is often used to evaluate which genes are enriched in a list of significant genes compared to all genes expressed in the sample. Often, the to lists of significant genes are assembled, one for upregulated and one for downregulated genes. For this approach, it is important to use the set of all **expressed** genes as the population of all genes(sometimes called the background), not every known gene. If every known gene is used as the background, pathways related to the cell type the experiment was performed in will often falsely appear to be enriched.  
   
 In the second method, genes are ordered by some criteria such as logFC, so that gene with a large positive logFC will appear at the top of the ordered list, and genes with a large negative logFC will appear at the bottom of the list. Pathways with genes concentrated at towards the top or bottom of the list are considered to be  significantly enriched.
+
+## Pathway Data Sources
+
+In order to get a set of pathways to test for enrichment, we can can use one of the many publicly available pathway/gene set databases. Popular databases include GO, KEGG, Reactome, and others.
   
