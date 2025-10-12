@@ -29,6 +29,11 @@ Once the lists of upregulated and downregulated genes have been obtained, as wel
 
 The most popular tool for running rank based pathway enrichment analysis is GSEA/fgsea. GSEA is available as a [desktop application](https://www.gsea-msigdb.org/gsea/index.jsp), and a similar method can be found in the R package `fgsea`. For this workshop, we will show an example of how to use `fgsea`. Before running `fgsea`, we must create an ordered vector of logFCs (or some other ranking metric), with the names of the vector elements cooresponding to gene names or ids:
 ```
-
+#arrange the results data frame from high to low logFC
+condition_results_logFC_sorted = condition_results_with_names[order(condition_results_with_names$log2FoldChange, decreasing = TRUE), ]
+#extract the log2FoldChange column
+logFCs_ranked = condition_results_logFC_sorted$log2FoldChange
+#add the gene ids as names for the logFCs_ranked vector
+names(logFCs_ranked) = condition_results_logFC_sorted$ensembl_gene_id
 ```
   
