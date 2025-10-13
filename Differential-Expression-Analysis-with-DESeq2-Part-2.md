@@ -14,7 +14,7 @@ DE_dataset = DESeq(DE_dataset)
 Internally, this function performs differential expression analysis in three steps:
 1. Estimates size factors (for normalization) using the median of ratios method as implemented in`estimateSizeFactors()` function.
 2. Estimates the dispersion parameter using the `estimateDispersions()` function.
-3. Fit the GLM and perform statistical tests using `nbinomWaldTest()` or `nbinomLRT()`
+3. Fits the GLM and performs statistical tests using `nbinomWaldTest()` or `nbinomLRT()`
 
 See the slides for more information on the Normalization method performed in step 1.  
   
