@@ -18,7 +18,7 @@ Internally, this function performs differential expression analysis in three ste
 
 See the slides for more information on the Normalization method performed in step 1.  
   
-We can use the `results()` function to extract the results of the differential expression analysis from the DESeqDataSet object after using the `DESeq()` function. We can use the contrast argument to specify which term from our design formula we want the results for(condition or donor) in this case, as well as the direction of the comparison.
+We can use the `results()` function to extract the results of the differential expression analysis from the DESeqDataSet object after using the `DESeq()` function. We can use the contrast argument to specify which term from our design formula we want the results for(condition or donor in this case), as well as the direction of the comparison.
 ```
 #get the results for the spike protein + IL2 vs control comparison
 condition_results = results(DE_dataset, 
