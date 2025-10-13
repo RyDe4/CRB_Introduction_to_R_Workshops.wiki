@@ -61,4 +61,10 @@ After getting a data frame mapping ensembl ids to gene names from biomaRt and re
 #add HGNC symbol to our results table
 condition_results_with_names = merge(gene_id_table, as.data.frame(condition_results), all.y = TRUE, by.x = "ensembl_gene_id", by.y = "row.names")
 ```
-The merge function combines two data frames, matching rows based on the values of the `by.x` column and the `by.y` column. We have to use the `as.data.frame` function to convert the DESeq2 results to be data.frame, since technically the output from the `results()` function is a `DESeqResults` object. Setting the `all.y` argument to TRUE ensures that all genes in `condition_results` are kept in the result even if there is a gene id in `condition_results`  which isn't in `gene_id_table` (this shouldn't happen, but we use the `all.y` argument here anyway to demonstrate its use).
+The merge function combines two data frames, matching rows based on the values of the `by.x` column and the `by.y` column. We have to use the `as.data.frame` function to convert the DESeq2 results to be data.frame, since technically the output from the `results()` function is a `DESeqResults` object. Setting the `all.y` argument to TRUE ensures that all genes in `condition_results` are kept in the result even if there is a gene id in `condition_results`  which isn't in `gene_id_table` (this shouldn't happen, but we use the `all.y` argument here anyway to demonstrate its use).  
+  
+Once we have added gene names to the results, we can output the results as a csv file with the `write.csv()` function:
+```
+#save the results to a file
+write.csv(condition_results_with_names, "ctrl_vs_spike_IL2_DE_results.csv", row.names = FALSE)
+```
