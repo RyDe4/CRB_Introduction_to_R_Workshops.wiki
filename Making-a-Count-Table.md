@@ -7,32 +7,32 @@ Below is some code for reformatting counts(the number of reads or read pairs map
 donor_1_ctrl_count_data = read.table("materials/star_count_files_folder/D1_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
                                      sep = "\t",
                                      skip = 4,
-                                     col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+                                     col.names = c("gene_id", "unstranded", "forward_stranded", "reverse_stranded"))
 #read in the counts for the donor 2 control sample
 donor_2_ctrl_count_data = read.table("materials/star_count_files_folder/D2_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
                                      skip = 4,
                                      sep = "\t",
-                                     col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+                                     col.names = c("gene_id", "unstranded", "forward_stranded", "reverse_stranded"))
 #read in the counts for the donor 2 control sample
 donor_3_ctrl_count_data = read.table("materials/star_count_files_folder/D3_PMBC_CTRL_trimmed_ReadsPerGene.out.tab",
                                      skip = 4,
                                      sep = "\t",
-                                     col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+                                     col.names = c("gene_id", "unstranded", "forward_stranded", "reverse_stranded"))
 #read in the counts for the donor 1 spike protein + IL-2 treated sample
 donor_1_spike_il2_count_data = read.table("materials/star_count_files_folder/D1_PMBC_spike_il2_trimmed_ReadsPerGene.out.tab",
                                           skip = 4,
                                           sep = "\t",
-                                          col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+                                          col.names = c("gene_id", "unstranded", "forward_stranded", "reverse_stranded"))
 #read in the counts for the donor 2 spike protein + IL-2 treated sample
 donor_2_spike_il2_count_data = read.table("materials/star_count_files_folder/D2_PMBC_spike_il2_trimmed_ReadsPerGene.out.tab",
                                           skip = 4,
                                           sep = "\t",
-                                          col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+                                          col.names = c("gene_id", "unstranded", "forward_stranded", "reverse_stranded"))
 #read in the counts for the donor 3 spike protein + IL-2 treated sample
 donor_3_spike_il2_count_data = read.table("materials/star_count_files_folder/D3_PMBC_spike_il2_trimmed_ReadsPerGene.out.tab",
                                           skip = 4,
                                           sep = "\t",
-                                          col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+                                          col.names = c("gene_id", "unstranded", "forward_stranded", "reverse_stranded"))
 
 #check the dimensions of the data frames we have just created
 dim(donor_1_ctrl_count_data)
