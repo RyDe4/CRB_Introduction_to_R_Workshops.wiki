@@ -119,7 +119,7 @@ count_file_names = list.files(path = "materials/star_count_files_folder",
 count_table_list <- lapply(count_file_names, 
                            read.table, 
                            skip = 4, 
-                           col.names = c("gene_id", "forward_stranded", "reverse_stranded", "unstranded"))
+                           col.names = c("gene_id", "unstranded", "forward_stranded", "reverse_stranded"))
 
 #name the elements of the list by sample name
 count_paths_no_suffix <- gsub("_trimmed_ReadsPerGene.out.tab", "", count_file_names)
