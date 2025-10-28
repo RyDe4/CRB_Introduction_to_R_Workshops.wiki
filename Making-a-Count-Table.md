@@ -123,7 +123,7 @@ count_table_list <- lapply(count_file_names,
 
 #name the elements of the list by sample name
 count_paths_no_suffix <- gsub("_trimmed_ReadsPerGene.out.tab", "", count_file_names)
-sample_names <- gsub("materials/star_count_files_folder/", "", count_paths_no_suffix)
+sample_names <- basename(count_paths_no_suffix)
 names(count_table_list) <- sample_names
 
 #create count data frame for all samples currently available
