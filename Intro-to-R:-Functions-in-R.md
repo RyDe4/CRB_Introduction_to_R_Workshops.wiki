@@ -16,22 +16,3 @@ my_func = function(my_input) {
 my_func(my_input = 10)
 ```
 The general form for defining a function in R is `name_of_function = function(<inputs ...>) {<code to run>}`. The output of the function is defined using `return()`.
-
-## Example: A Function to get the Average Concentration for a Selected Subject from the Indometh Dataset
-
-The code below defines a function which takes as input a subject number and outputs the average indometh concentration for that subject across all timepoints:
-```
-#A function to get the average conc for a specified subject in the Indometh dataset
-get_avg_conc_for_subject = function(subject) {
-  avg_conc = mean(Indometh$conc[Indometh$Subject == subject])
-  return(avg_conc)
-}
-```
-Some examples of using this function can be found below:
-```
-#get average conc for subject 3
-get_avg_conc_for_subject(subject = 3)
-#get average conc for subject 2
-get_avg_conc_for_subject(2)
-```
-
